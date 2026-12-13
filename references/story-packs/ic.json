@@ -1,0 +1,321 @@
+{
+ "pack": "ic",
+ "stories": [
+  {
+   "id": "best-work",
+   "order": 1,
+   "title": "Your best piece of work",
+   "theme": "Impact",
+   "questions": [
+    "A project you're proud of",
+    "Your biggest impact"
+   ],
+   "prompts": [
+    {
+     "q": "What was the problem?",
+     "a": ""
+    },
+    {
+     "q": "What did you do personally?",
+     "a": ""
+    },
+    {
+     "q": "What was hard about it?",
+     "a": ""
+    },
+    {
+     "q": "What was the result, with numbers?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "hard-problem",
+   "order": 2,
+   "title": "Solving a hard problem",
+   "theme": "Problem solving",
+   "questions": [
+    "A difficult problem you solved",
+    "Debugging or analysis under pressure"
+   ],
+   "prompts": [
+    {
+     "q": "What was the problem?",
+     "a": ""
+    },
+    {
+     "q": "How did you work through it?",
+     "a": ""
+    },
+    {
+     "q": "What did you try that didn't work?",
+     "a": ""
+    },
+    {
+     "q": "How did it end?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "collaboration",
+   "order": 3,
+   "title": "Working across teams",
+   "theme": "Collaboration",
+   "questions": [
+    "Working with other teams",
+    "A difficult colleague"
+   ],
+   "prompts": [
+    {
+     "q": "Who did you need to work with?",
+     "a": ""
+    },
+    {
+     "q": "What made it hard?",
+     "a": ""
+    },
+    {
+     "q": "How did you make it work?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "ownership",
+   "order": 4,
+   "title": "Taking ownership beyond your role",
+   "theme": "Ownership",
+   "questions": [
+    "Going above and beyond",
+    "Owning something nobody owned"
+   ],
+   "prompts": [
+    {
+     "q": "What needed doing?",
+     "a": ""
+    },
+    {
+     "q": "Why did you step in?",
+     "a": ""
+    },
+    {
+     "q": "What did you do and what happened?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "learning",
+   "order": 5,
+   "title": "Learning something fast",
+   "theme": "Learning",
+   "questions": [
+    "Learning a new skill quickly",
+    "Adapting to change"
+   ],
+   "prompts": [
+    {
+     "q": "What did you need to learn and why?",
+     "a": ""
+    },
+    {
+     "q": "How did you learn it?",
+     "a": ""
+    },
+    {
+     "q": "How did you use it?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "disagreement",
+   "order": 6,
+   "title": "Disagreeing with a decision",
+   "theme": "Communication",
+   "questions": [
+    "Disagreeing with your manager",
+    "Pushing back"
+   ],
+   "prompts": [
+    {
+     "q": "What was the decision?",
+     "a": ""
+    },
+    {
+     "q": "How did you raise your concern?",
+     "a": ""
+    },
+    {
+     "q": "What happened?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "mentoring",
+   "order": 7,
+   "title": "Helping a colleague grow",
+   "theme": "Mentoring",
+   "questions": [
+    "Mentoring others",
+    "Raising the bar"
+   ],
+   "prompts": [
+    {
+     "q": "Who (role only) and what did they need?",
+     "a": ""
+    },
+    {
+     "q": "What did you do?",
+     "a": ""
+    },
+    {
+     "q": "How did they grow?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "failure",
+   "order": 8,
+   "title": "A mistake you made",
+   "theme": "Failure \u00b7 Learning",
+   "questions": [
+    "Tell me about a failure",
+    "A time you were wrong"
+   ],
+   "prompts": [
+    {
+     "q": "What happened?",
+     "a": ""
+    },
+    {
+     "q": "How did you fix it?",
+     "a": ""
+    },
+    {
+     "q": "What do you do differently now?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Tell me about yourself.",
+   "storyId": null,
+   "tip": "What you do, one result, why this role."
+  },
+  {
+   "q": "Walk me through your best work.",
+   "storyId": "best-work",
+   "tip": "Your part, the hard bit, the result."
+  },
+  {
+   "q": "Tell me about a hard problem you solved.",
+   "storyId": "hard-problem",
+   "tip": "Show your reasoning."
+  },
+  {
+   "q": "How do you work with other teams?",
+   "storyId": "collaboration",
+   "tip": "A concrete example."
+  },
+  {
+   "q": "Tell me about going beyond your role.",
+   "storyId": "ownership",
+   "tip": "Initiative plus outcome."
+  },
+  {
+   "q": "How do you learn new things?",
+   "storyId": "learning",
+   "tip": "Speed and application."
+  },
+  {
+   "q": "When did you disagree with a decision?",
+   "storyId": "disagreement",
+   "tip": "Respectful, then committed."
+  },
+  {
+   "q": "Have you mentored anyone?",
+   "storyId": "mentoring",
+   "tip": "Specific help, specific growth."
+  },
+  {
+   "q": "Tell me about a mistake.",
+   "storyId": "failure",
+   "tip": "Own it."
+  },
+  {
+   "q": "Why this role and company?",
+   "storyId": null,
+   "tip": "Specific, not generic."
+  }
+ ]
+}

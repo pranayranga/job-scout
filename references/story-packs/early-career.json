@@ -1,0 +1,284 @@
+{
+ "pack": "early-career",
+ "stories": [
+  {
+   "id": "project",
+   "order": 1,
+   "title": "A project you're proud of (school, internship or personal)",
+   "theme": "Impact",
+   "questions": [
+    "Tell me about a project",
+    "Your proudest achievement"
+   ],
+   "prompts": [
+    {
+     "q": "What was it and what was your part?",
+     "a": ""
+    },
+    {
+     "q": "What was hard?",
+     "a": ""
+    },
+    {
+     "q": "What did you learn?",
+     "a": ""
+    },
+    {
+     "q": "What was the result?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "teamwork",
+   "order": 2,
+   "title": "Working in a team",
+   "theme": "Teamwork",
+   "questions": [
+    "A group project",
+    "Working with others"
+   ],
+   "prompts": [
+    {
+     "q": "What was the team trying to do?",
+     "a": ""
+    },
+    {
+     "q": "What was your role?",
+     "a": ""
+    },
+    {
+     "q": "Any disagreement, and how was it resolved?",
+     "a": ""
+    },
+    {
+     "q": "How did it turn out?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "challenge",
+   "order": 3,
+   "title": "Overcoming a challenge",
+   "theme": "Resilience",
+   "questions": [
+    "A challenge you overcame",
+    "A setback"
+   ],
+   "prompts": [
+    {
+     "q": "What was the challenge?",
+     "a": ""
+    },
+    {
+     "q": "What did you do?",
+     "a": ""
+    },
+    {
+     "q": "What did you learn?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "learning",
+   "order": 4,
+   "title": "Learning something new quickly",
+   "theme": "Learning",
+   "questions": [
+    "Learning a new skill",
+    "Adapting"
+   ],
+   "prompts": [
+    {
+     "q": "What did you learn and why?",
+     "a": ""
+    },
+    {
+     "q": "How did you go about it?",
+     "a": ""
+    },
+    {
+     "q": "How did you use it?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "leadership",
+   "order": 5,
+   "title": "Taking the lead",
+   "theme": "Initiative",
+   "questions": [
+    "A time you showed leadership",
+    "Taking initiative"
+   ],
+   "prompts": [
+    {
+     "q": "What needed doing?",
+     "a": ""
+    },
+    {
+     "q": "What did you do?",
+     "a": ""
+    },
+    {
+     "q": "What happened?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "customer",
+   "order": 6,
+   "title": "Helping a customer or someone you served",
+   "theme": "Service",
+   "questions": [
+    "Dealing with a difficult customer",
+    "Going the extra mile"
+   ],
+   "prompts": [
+    {
+     "q": "What was the situation (job, volunteering, school)?",
+     "a": ""
+    },
+    {
+     "q": "What did you do?",
+     "a": ""
+    },
+    {
+     "q": "How did it end?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "mistake",
+   "order": 7,
+   "title": "A mistake you made",
+   "theme": "Learning",
+   "questions": [
+    "Tell me about a mistake",
+    "A time you failed"
+   ],
+   "prompts": [
+    {
+     "q": "What happened?",
+     "a": ""
+    },
+    {
+     "q": "How did you fix it?",
+     "a": ""
+    },
+    {
+     "q": "What do you do differently now?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Tell me about yourself.",
+   "storyId": null,
+   "tip": "Studies or background, one achievement, why this role."
+  },
+  {
+   "q": "Why do you want this job?",
+   "storyId": null,
+   "tip": "Connect the role to what you've done and want to learn."
+  },
+  {
+   "q": "Tell me about a project you're proud of.",
+   "storyId": "project",
+   "tip": "Your part and what you learned."
+  },
+  {
+   "q": "Tell me about working in a team.",
+   "storyId": "teamwork",
+   "tip": "Your role, one disagreement, outcome."
+  },
+  {
+   "q": "Tell me about a challenge you overcame.",
+   "storyId": "challenge",
+   "tip": "What you did, not just what happened."
+  },
+  {
+   "q": "How do you learn new things?",
+   "storyId": "learning",
+   "tip": "A concrete example."
+  },
+  {
+   "q": "Tell me about a time you took the lead.",
+   "storyId": "leadership",
+   "tip": "Initiative and result."
+  },
+  {
+   "q": "Tell me about a mistake.",
+   "storyId": "mistake",
+   "tip": "Own it and show growth."
+  },
+  {
+   "q": "Where do you see yourself in a few years?",
+   "storyId": null,
+   "tip": "Growth in this field, realistic and keen."
+  }
+ ]
+}

@@ -1,0 +1,427 @@
+{
+ "pack": "executive",
+ "stories": [
+  {
+   "id": "leading-change",
+   "order": 1,
+   "title": "Leading a major change",
+   "theme": "Leading change",
+   "questions": [
+    "Tell me about a change you led",
+    "Bringing skeptics along"
+   ],
+   "prompts": [
+    {
+     "q": "What was the situation and why change?",
+     "a": ""
+    },
+    {
+     "q": "Where did you start, and why there?",
+     "a": ""
+    },
+    {
+     "q": "What guardrails or principles did you set?",
+     "a": ""
+    },
+    {
+     "q": "One example of resistance and how you handled it.",
+     "a": ""
+    },
+    {
+     "q": "How did you measure it, and what were the results?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "complex-program",
+   "order": 2,
+   "title": "Your most complex program",
+   "theme": "Delivery under pressure",
+   "questions": [
+    "Your most complex project",
+    "A project that went off track"
+   ],
+   "prompts": [
+    {
+     "q": "What was it, its scale and your role?",
+     "a": ""
+    },
+    {
+     "q": "What went wrong or nearly went wrong?",
+     "a": ""
+    },
+    {
+     "q": "What decision did you make, and what did you weigh?",
+     "a": ""
+    },
+    {
+     "q": "How did you handle stakeholders and the timeline?",
+     "a": ""
+    },
+    {
+     "q": "How did it end, and what did you change afterwards?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "scaling-org",
+   "order": 3,
+   "title": "Scaling an organization",
+   "theme": "Scaling \u00b7 Org design",
+   "questions": [
+    "How have you scaled a team?",
+    "Org design decisions"
+   ],
+   "prompts": [
+    {
+     "q": "How big did it grow and how fast?",
+     "a": ""
+    },
+    {
+     "q": "How did you decide the structure?",
+     "a": ""
+    },
+    {
+     "q": "How did you pick and develop leaders?",
+     "a": ""
+    },
+    {
+     "q": "What would you do differently?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "turnaround",
+   "order": 4,
+   "title": "Turning around a struggling team or function",
+   "theme": "Turnaround \u00b7 Retention",
+   "questions": [
+    "A team that was struggling",
+    "Handling attrition"
+   ],
+   "prompts": [
+    {
+     "q": "What was wrong when you arrived?",
+     "a": ""
+    },
+    {
+     "q": "What did you change first?",
+     "a": ""
+    },
+    {
+     "q": "How did you reset expectations with stakeholders?",
+     "a": ""
+    },
+    {
+     "q": "What changed, measurably?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "strategy",
+   "order": 5,
+   "title": "Setting a strategy others followed",
+   "theme": "Strategy \u00b7 Vision",
+   "questions": [
+    "Your vision for this function",
+    "A strategic bet you made"
+   ],
+   "prompts": [
+    {
+     "q": "What problem or opportunity did you see?",
+     "a": ""
+    },
+    {
+     "q": "What options did you weigh?",
+     "a": ""
+    },
+    {
+     "q": "How did you get buy-in from peers and leadership?",
+     "a": ""
+    },
+    {
+     "q": "What happened?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "influence-up",
+   "order": 6,
+   "title": "Influencing senior leadership or the board",
+   "theme": "Influence",
+   "questions": [
+    "Influencing senior leadership",
+    "Disagreeing with your boss"
+   ],
+   "prompts": [
+    {
+     "q": "What did you need them to agree to?",
+     "a": ""
+    },
+    {
+     "q": "What pushback did you get?",
+     "a": ""
+    },
+    {
+     "q": "How did you make the case?",
+     "a": ""
+    },
+    {
+     "q": "What was the outcome?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "budget",
+   "order": 7,
+   "title": "Making a hard resourcing or budget call",
+   "theme": "Resources \u00b7 Trade-offs",
+   "questions": [
+    "A tough prioritization call",
+    "Managing a budget"
+   ],
+   "prompts": [
+    {
+     "q": "What were the constraints?",
+     "a": ""
+    },
+    {
+     "q": "What did you cut or fund, and why?",
+     "a": ""
+    },
+    {
+     "q": "How did you communicate it?",
+     "a": ""
+    },
+    {
+     "q": "What was the impact?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "developing-leaders",
+   "order": 8,
+   "title": "Developing leaders under you",
+   "theme": "People \u00b7 Succession",
+   "questions": [
+    "How do you develop managers?",
+    "Building a bench"
+   ],
+   "prompts": [
+    {
+     "q": "Who did you develop (roles only)?",
+     "a": ""
+    },
+    {
+     "q": "What did you do specifically?",
+     "a": ""
+    },
+    {
+     "q": "How did they grow?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "failure",
+   "order": 9,
+   "title": "A failure you owned",
+   "theme": "Failure \u00b7 Learning",
+   "questions": [
+    "Tell me about a failure",
+    "A decision you'd reverse"
+   ],
+   "prompts": [
+    {
+     "q": "What happened, and your part in it?",
+     "a": ""
+    },
+    {
+     "q": "What did it cost?",
+     "a": ""
+    },
+    {
+     "q": "How did you recover?",
+     "a": ""
+    },
+    {
+     "q": "What did you change afterwards?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "tough-people",
+   "order": 10,
+   "title": "A tough people decision",
+   "theme": "Performance",
+   "questions": [
+    "Managing low performance",
+    "Letting someone go"
+   ],
+   "prompts": [
+    {
+     "q": "Who was it (role only) and what were the signals?",
+     "a": ""
+    },
+    {
+     "q": "How did the conversations go?",
+     "a": ""
+    },
+    {
+     "q": "What was the outcome?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Tell me about yourself and why this role.",
+   "storyId": null,
+   "tip": "Scope you lead today, one proof point, why this company now."
+  },
+  {
+   "q": "What would your first 90 days look like?",
+   "storyId": null,
+   "tip": "Listen, map, one early win, then a plan with metrics."
+  },
+  {
+   "q": "Tell me about a change you led across an organization.",
+   "storyId": "leading-change",
+   "tip": "Baseline, approach, resistance, measured result."
+  },
+  {
+   "q": "How have you scaled an organization?",
+   "storyId": "scaling-org",
+   "tip": "Structure, leaders, pace, what you'd change."
+  },
+  {
+   "q": "Describe your most complex program.",
+   "storyId": "complex-program",
+   "tip": "Scale, stakes, the decision you made."
+  },
+  {
+   "q": "How do you set strategy and get buy-in?",
+   "storyId": "strategy",
+   "tip": "Options weighed and how peers came along."
+  },
+  {
+   "q": "Tell me about influencing senior leadership.",
+   "storyId": "influence-up",
+   "tip": "Name the pushback."
+  },
+  {
+   "q": "How do you make hard budget trade-offs?",
+   "storyId": "budget",
+   "tip": "Constraints, choice, communication."
+  },
+  {
+   "q": "How do you develop leaders?",
+   "storyId": "developing-leaders",
+   "tip": "Concrete actions and outcomes."
+  },
+  {
+   "q": "Tell me about a failure.",
+   "storyId": "failure",
+   "tip": "Own it; show what changed."
+  },
+  {
+   "q": "How do you handle an under-performing leader?",
+   "storyId": "tough-people",
+   "tip": "Fast, fair, documented."
+  },
+  {
+   "q": "Why are you leaving your current role?",
+   "storyId": null,
+   "tip": "Forward-looking; never negative about your employer."
+  }
+ ]
+}

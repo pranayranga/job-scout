@@ -1,0 +1,146 @@
+# Job Scout settings
+# -------------------------------------------------------------------
+# Copy this file to settings.yaml and fill it in, or skip it: on first
+# run the skill asks you these questions and saves the answers in your
+# tracker (document settings/main). Once settings/main exists it wins
+# over this file. To change something later, ask Claude
+# ("change my pay floor to 90K") or edit this file and ask Claude to
+# "reload my job scout settings".
+#
+# Every field is optional unless marked REQUIRED. Empty lists are fine:
+# anything left empty is filled from the field preset you pick
+# (see references/field-presets.md).
+# -------------------------------------------------------------------
+
+profile:
+  name: ""                      # Shown on your tracker only
+  current_title: ""             # e.g. "Senior Product Designer"
+  current_employer: ""          # Never added. Set this if your search is confidential.
+  home_city: ""                 # e.g. "Toronto, ON"
+  home_country: ""              # REQUIRED, e.g. "Canada"
+  years_experience: null        # e.g. 8
+  work_authorization: []        # Countries you can work in today, e.g. ["Canada"]
+  needs_sponsorship_in: []      # Countries where you'd need a visa, e.g. ["United States"]
+  licences: []                  # Professional licences or registrations and where they're valid,
+                                # e.g. ["RN – Ontario", "CPA – Canada", "Teaching certificate – BC"]
+  summary: >-                   # 2–4 sentences Claude uses to write "why it fits"
+
+  highlights: []                # Concrete achievements with numbers, one per line.
+                                # Claude cites these; it never invents numbers.
+
+search:
+  field: generic                # REQUIRED: tech-product | business | healthcare-education | generic
+  seniority: []                 # REQUIRED, one or more: executive | manager | ic | early-career
+  titles: []                    # Job titles to look for, e.g. ["Product Designer", "UX Designer"].
+                                # Empty = use the preset's titles for your field and seniority.
+  stretch_titles: []            # Allowed but scored lower, e.g. ["Design Manager"]
+  skip: []                      # Roles to leave out, e.g. ["Commission-only roles", "People management roles"]
+  focus_primary: []             # Best-fit specialisms, e.g. ["Design systems", "Fintech"]
+  focus_secondary: []           # Second-best, e.g. ["Mobile"]
+  industries_prefer: []         # e.g. ["Healthcare", "Climate"]
+  industries_avoid: []          # e.g. ["Gambling", "Tobacco"]
+  company_stages: [any]         # any | startup | scale-up | enterprise | public-sector | non-profit
+  employment_types:             # Any of: full-time | part-time | contract | contract-to-hire | temporary | internship
+    - full-time
+    - contract
+  contract_length_min_months: null   # Skip contracts shorter than this, e.g. 6
+  exclude_companies: []         # Never add these (your current employer is added automatically)
+  watch_companies: []           # Always check these companies' careers pages
+  max_posting_age_days: 30      # Skip postings older than this
+  min_fit_to_add: 2             # 1–5; roles scored below this are not added
+  target_new_per_run: "3-8"     # Quality over volume
+  languages: [English]          # Skip roles that require other languages
+  max_travel: ""                # e.g. "25%"; empty = no limit
+
+# Locations, best first. A role is added only if it matches one of these
+# (or is fully remote from a place listed here). Earlier = scored higher.
+#   kind:       remote | hybrid | onsite | any
+#   match:      words that identify the place in a posting's location
+#   relocation: true if taking it means moving (counts as one gap)
+#   tax_free:   true to note tax-free pay (e.g. UAE)
+locations:
+  - label: Remote in my country
+    kind: remote
+    match: []                   # e.g. ["canada", "remote - ca"]
+  # - label: Toronto hybrid / on-site
+  #   kind: hybrid
+  #   match: [toronto, mississauga, markham, vaughan]
+  # - label: US company hiring remote from Canada
+  #   kind: remote
+  #   match: ["north america", "us or canada"]
+  # - label: Dubai (relocation)
+  #   kind: any
+  #   match: [dubai, uae]
+  #   relocation: true
+  #   tax_free: true
+other_locations: skip           # skip | remote-only (add only if fully remote is allowed)
+
+# Pay. Annual figures compare against full-time salaries; hourly and day
+# rates are converted to annual (rate × hours_per_year or days_per_year)
+# so every role can be compared, and can also have their own floors.
+pay:
+  currency: CAD                 # REQUIRED: your home currency (CAD, USD, GBP, EUR, AUD, INR, AED…)
+  target: null                  # Annual total you're aiming for, home currency
+  target_usd: null              # Same target in USD for US roles (optional)
+  floor: null                   # Hard cutoff: skip roles whose posted TOP of range (annualized) is below this
+  hourly_floor: null            # Optional: skip hourly roles whose top rate is below this
+  day_rate_floor: null          # Optional: skip day-rate contracts whose top rate is below this
+  hours_per_year: 2080          # Used to annualize hourly rates (40 h × 52 weeks)
+  days_per_year: 230            # Used to annualize day rates
+  compare_sales_on: base        # base | ote — for sales roles that post base + commission
+  allow_unposted: true          # Add roles with no posted pay
+  fx:                           # Home-currency units per 1 unit of each currency.
+    USD: 1.39                   # Claude refreshes these from a search when they look stale.
+    GBP: 1.76
+    EUR: 1.50
+    # AED is derived from USD at the 3.6725 peg unless you set it.
+
+# Where to look. Turn off any source you don't use; missing connectors
+# are skipped and named in the report. Empty lists = preset defaults.
+sources:
+  gmail_alerts:
+    on: true
+    senders:                    # Job alert senders to read (read-only)
+      - jobalerts-noreply@linkedin.com
+      - jobs-listings@linkedin.com
+      - jobs-noreply@linkedin.com
+      - alert@indeed.com
+    lookback_days: 4
+  dice:                         # Tech jobs only; the tech-product preset turns this on
+    on: false
+    keywords: []
+    local_searches: []          # e.g. ["Austin, TX | Hybrid, On-Site"]
+  ziprecruiter:
+    on: true
+    country: ""                 # ISO code, e.g. CA or US
+    roles: []                   # Empty = your titles
+    local_searches: []          # e.g. ["Toronto, ON | Hybrid, On-site"]
+  indeed:
+    on: true
+    queries: []                 # Empty = your titles × locations
+  web:
+    on: true
+    queries: []                 # Extra search phrases; defaults come from titles + focus + locations
+    boards: []                  # Empty = preset boards, e.g. Greenhouse, Lever, Wellfound, HigherEdJobs
+    companies: []               # Company careers pages to check each run
+  international:                # Optional second market searched separately
+    on: false
+    label: ""                   # e.g. "UAE"
+    queries: []
+    boards: []
+    companies: []
+    skip: []                    # e.g. ["Roles reserved for nationals"]
+
+stories:
+  packs: []                     # executive | manager | ic | early-career. Empty = match search.seniority
+
+run:
+  link_check:    { on: true, max_per_run: 25, recheck_days: 6 }
+  prep_guides:   { on: true, max_per_run: 3 }
+  story_bank:    { on: true, max_per_run: 12 }
+  inbox_replies: { on: false, lookback_days: 7 }   # Scan Gmail for rejections, interviews, offers
+  notify:
+    new_roles: true
+    follow_ups_due: true
+    quiet_when_nothing_new: true
+  schedule_text: "Mon, Wed, Fri mornings"          # Shown on the tracker; the real schedule is your scheduled task

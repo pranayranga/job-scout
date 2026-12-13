@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Search Tracker</title>
+<meta name="claude:search" content="A job search tracker for any field: a ledger of roles with fit scores, pay, location and status, plus interview prep guides, a STAR story bank and a recruiter log. Filled in by a job scout agent and edited by the job seeker. Light masthead with pipeline tiles above a sortable table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fc,#0f1420);--card:light-dark(#fff,#171e2c);--ink:light-dark(#1e293b,#e7ecf5);--mute:light-dark(#5b6678,#a3aec2);--red:light-dark(#b42318,#ff8a7a);--sea:light-dark(#0e7490,#67e8f9);--rule:light-dark(#e3e8f1,#283247);--pale:light-dark(#f1f5fb,#1c2538);--good:light-dark(#15803d,#4ade80);--warm:light-dark(#c2410c,#fdba74);--warn:light-dark(#a16207,#facc15);--m1:light-dark(#dbeafe,#13233a);--m2:light-dark(#e0f7f1,#12302c);--m3:light-dark(#fef3c7,#2c2716);--mink:light-dark(#0f2a44,#eef3fb);--msub:light-dark(#40566e,#b6c3d6);--peacock:light-dark(#00627a,#5fd4e8);--peacock2:light-dark(#0a6d85,#9ae3ef);--kbg:light-dark(rgba(255,255,255,.72),rgba(255,255,255,.06));--kbd:light-dark(rgba(15,42,68,.08),rgba(255,255,255,.12))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sea);text-underline-offset:2px}a:hover{color:var(--warm)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mast{background:linear-gradient(120deg,var(--m1) 0%,var(--m2) 55%,var(--m3) 100%);color:var(--mink);border-bottom:1px solid var(--rule);padding:clamp(22px,3.5vw,44px) max(4vw,16px) 26px;position:relative;overflow:hidden}
+.mast::after{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(253,224,71,.35),transparent 65%);pointer-events:none}
+.tab{display:inline-block;background:light-dark(#fff,#1f2a3d);color:light-dark(#0e7490,#67e8f9);border:1px solid var(--kbd);font-weight:600;font-size:12.5px;padding:3px 10px;border-radius:3px}
+.mast h1{color:var(--peacock);font:700 clamp(28px,4.4vw,46px)/1.06 "Source Serif 4",Georgia,serif;margin:14px 0 8px;max-width:24ch;text-wrap:balance}
+.mast .sub{color:var(--peacock2);margin:0;max-width:72ch}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px;max-width:900px}
+.kpi{background:var(--kbg);border:1px solid var(--kbd);backdrop-filter:blur(6px);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font:700 clamp(24px,3vw,32px)/1.1 "Source Serif 4",Georgia,serif}
+.kpi span{font-size:13px;color:var(--msub)}
+.pipe{display:flex;gap:3px;height:10px;margin-top:22px;max-width:900px;border-radius:6px;overflow:hidden;background:var(--kbd)}
+.pipe i{display:block;height:100%}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--msub);max-width:900px}
+.keys button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:2px 0}
+.keys button.on{color:var(--mink);font-weight:600}
+.keys em{width:9px;height:9px;border-radius:2px;display:inline-block}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wrap{padding:0 max(4vw,16px) 40px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 0 12px;border-bottom:1px solid var(--rule)}
+.bar input,.bar select{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:9px 12px;min-height:44px}
+.bar input{flex:1 1 220px;max-width:320px}
+.bar .count{margin-left:auto;font-size:13px;color:var(--mute)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.tablewrap{margin-top:16px;background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;font-weight:600;color:var(--mute);text-align:left;padding:12px 14px;background:var(--pale);border-bottom:1px solid var(--rule);white-space:nowrap}
+td{padding:14px;border-bottom:1px solid var(--rule);vertical-align:middle}
+tr.row{cursor:pointer}tr.row:hover{background:var(--pale)}tr.row.dim td{opacity:.5}
+tr.detail td{background:var(--pale);padding:0}
+.dial{--p:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--rule) 0);font:700 15px "Source Serif 4",Georgia,serif}
+.dial span{width:34px;height:34px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.co{display:flex;gap:12px;align-items:center}
+.av{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.co b{display:block;font-weight:600}.co a{font-size:14px}
+td.c-co{min-width:200px}td.c-loc{min-width:140px}td.c-st{min-width:160px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pill select{all:unset;cursor:pointer}
+.pay{font-variant-numeric:tabular-nums;max-width:230px}
+.small{font-size:12.5px;color:var(--mute)}
+.src{font-size:11.5px;font-weight:600;color:var(--mute);border:1px solid var(--rule);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:18px 20px 20px 72px}
+.panel h4,.more h4{margin:0 0 6px;font-size:12px;font-weight:600;color:var(--mute)}
+.panel p{margin:0}.panel .gap{color:var(--warn)}
+.chev{display:inline-block;transition:transform .2s;color:var(--mute)}.open .chev{transform:rotate(90deg)}
+.empty{padding:40px 20px;text-align:center;color:var(--mute)}
+.err{color:var(--red)}
+.foot{margin-top:14px;font-size:13px;color:var(--mute)}
+.attn{margin-top:16px;background:light-dark(#fff4e0,#2b2213);border:1px solid light-dark(#f0c98a,#5a4520);border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px}
+.attn b{color:light-dark(#9a5b00,#ffc46b)}
+.chip{all:unset;cursor:pointer;font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;background:var(--card);border:1px solid var(--rule)}
+.chip:hover{border-color:var(--sea)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.card h3{margin:0 0 10px;font:600 13px Inter,system-ui,sans-serif;color:var(--mute)}
+.nextc{margin-top:16px}.nextc ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}.nextc li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.nextc .rank{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--peacock);color:#fff;font-size:12.5px}
+.tabrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin-top:18px;border-bottom:1px solid var(--rule)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;padding:10px 16px;font-weight:600;font-size:15px;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--peacock);border-bottom-color:var(--peacock)}
+.lastupd{display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding-bottom:8px;font-size:13px}
+.insights{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;margin-top:16px}
+.fun{display:grid;grid-template-columns:110px minmax(0,1fr) 36px;gap:6px 10px;align-items:center;font-size:13.5px}
+.fun i{display:block;height:14px;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#34d399);min-width:3px}
+.fun .n{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.pace{display:flex;align-items:flex-end;gap:6px;height:90px;position:relative;margin-top:6px}
+.pace div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mute)}
+.pace div span{white-space:nowrap;font-size:10.5px}
+.pace i{display:block;width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#38bdf8,#818cf8);min-height:2px}
+.pace i.hit{background:linear-gradient(180deg,#34d399,#10b981)}
+.pace .goal{position:absolute;left:0;right:0;border-top:2px dashed var(--warm);pointer-events:none}
+.pace-meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.pace-meta input,.foot input{width:58px;font:14px Inter;padding:2px 6px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink)}
+.newb{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;color:#fff;background:var(--warm);border-radius:4px;padding:1px 5px;vertical-align:2px}
+.refb,.prepb,.deadb{display:block;width:max-content;font-size:11px;font-weight:600;border-radius:999px;padding:0 7px;margin:2px 0}
+.refb{color:var(--good);border:1px solid color-mix(in srgb,var(--good) 45%,transparent)}
+.deadb{color:light-dark(#7a2e2e,#fca5a5);background:light-dark(#fdecec,#3a1d1d)}
+.age{font-size:11.5px;color:var(--mute)}.age.stale{color:light-dark(#9a5b00,#ffc46b);font-weight:600}
+.qa{display:flex;gap:6px;margin-top:6px}
+.qa button{all:unset;cursor:pointer;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--rule);background:var(--card)}
+.qa button.sl{color:var(--sea)}.qa button.sk{color:var(--mute)}
+.fu{font-size:12px;margin-top:3px}.fu.due{color:var(--warm);font-weight:600}
+.dots{display:flex;gap:3px;margin-top:5px}.dots i{width:16px;height:4px;border-radius:2px;background:var(--rule)}.dots i.on{background:var(--good)}
+.cad{font-size:12px;font-weight:600;margin-top:2px}.cad.est{font-weight:500;color:var(--mute)}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0 20px 20px 72px}
+.fld{display:grid;gap:3px;margin-bottom:8px;font-size:12.5px;color:var(--mute)}
+.fld input,.fld select,.fld textarea{font:14px Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:6px 8px;width:100%}
+.fld textarea{min-height:44px;resize:vertical}
+.ct{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;margin-bottom:8px;background:var(--card);font-size:13.5px}
+.ct .x{all:unset;cursor:pointer;color:var(--mute);font-size:12px;float:right}
+.stg{display:grid;grid-template-columns:110px 130px minmax(0,1fr);gap:6px;align-items:center;margin-bottom:6px;font-size:13px}
+.stg input{font:13px Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:7px;padding:5px 7px;width:100%}
+.btn{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:var(--sea);padding:4px 0}
+.btn2{font:600 14px Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:9px 12px;min-height:44px;cursor:pointer}
+tr.arch td{padding:12px 14px;background:var(--pale);font-size:13.5px;font-weight:600;color:var(--mute);cursor:pointer}
+.rl{margin-top:22px}.rl h2{font:700 22px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 4px}.rl .lead{color:var(--mute);margin:0 0 12px;font-size:14px}
+.rlform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px}
+.rlform .wide,.rlform .acts{grid-column:1/-1}.rlform .acts{display:flex;gap:10px;align-items:center}
+.rlist{display:grid;gap:10px;margin-top:12px}
+.rcard{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}
+.rcard h3{margin:0;font-size:15px}.rcard .meta{font-size:12.5px;color:var(--mute)}.rcard p{margin:4px 0 0;white-space:pre-wrap;font-size:14px}
+.rcard .side{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.rcard .side select{font:13px Inter;border:1px solid var(--rule);border-radius:8px;padding:4px 6px;background:var(--card);color:var(--ink)}
+.rcard .due{color:var(--warm);font-weight:600}
+.hl{margin-top:16px}.hl ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--pale)}
+.hl .tag{font-size:11px;font-weight:700;text-transform:uppercase;border-radius:999px;padding:2px 8px;white-space:nowrap;margin-top:2px}
+.hl .t-rejected{color:light-dark(#9f1239,#fda4af);background:light-dark(#ffe4e6,#3b1720)}
+.hl .t-offer{color:#fff;background:var(--good)}
+.hl .t-interview,.hl .t-next-step{color:light-dark(#065f46,#6ee7b7);background:light-dark(#d1fae5,#0f2e24)}
+.hl .t-received{color:var(--mute);background:var(--card);border:1px solid var(--rule)}
+.hl .what p{margin:2px 0 0;font-size:13.5px;color:var(--mute)}.hl .when{font-size:12.5px;color:var(--mute);text-align:right;white-space:nowrap}
+.prep{margin-top:16px;display:grid;gap:16px}
+.preplayout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start}
+.applist{display:grid;gap:8px;position:sticky;top:76px}
+.appbtn{all:unset;cursor:pointer;display:grid;gap:2px;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+.appbtn.on{border-color:var(--peacock)}
+.spill{display:inline-block;width:max-content;font-size:11px;font-weight:700;border:1px solid;border-radius:999px;padding:0 7px}
+.prepmain,.guide{display:grid;gap:16px;min-width:0}.guide h4{margin:12px 0 4px;font-size:13px;color:var(--mute)}
+.pre{white-space:pre-wrap;margin:0}
+.qlist{margin:0;padding-left:20px;display:grid;gap:10px}.qlist .chip{margin-top:4px}
+.plain{margin:0;padding-left:18px;display:grid;gap:6px}
+.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.practicebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.practicebar h3{width:100%;margin-bottom:0}
+.prompts{background:var(--pale);border-radius:10px;padding:10px 12px;margin:6px 0 12px}.prompts h4{margin:0 0 6px;font-size:13px}
+.donebox{display:flex;gap:8px;align-items:flex-start;margin:6px 0 2px;font-size:14px}.donebox input{width:18px;height:18px;margin-top:2px}
+.storybank{display:grid;gap:8px}
+.story{border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+.storyhead{all:unset;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:10px 12px;width:100%;box-sizing:border-box}
+.storyhead .chev{margin-left:auto}
+.sdot{width:10px;height:10px;border-radius:50%}
+.storybody{padding:0 14px 14px}
+.star{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.gapnote{background:light-dark(#fff7e6,#2b2213);border-radius:8px;padding:8px 10px;font-size:13.5px}
+.practice{position:fixed;inset:5vh 50% auto auto;transform:translateX(50%);width:min(720px,92vw);max-height:90vh;overflow:auto;z-index:50;background:var(--card);border:1px solid var(--rule);border-radius:16px;box-shadow:0 20px 60px rgba(15,42,68,.3);padding:20px 22px;display:grid;gap:12px}
+.pr-top{display:flex;gap:12px;align-items:center}.pr-top .btn{margin-left:auto}
+.pr-q{font:700 22px/1.3 "Source Serif 4",Georgia,serif;margin:0;color:var(--peacock)}
+.pr-timer{display:flex;gap:12px;align-items:center}.pr-timer span{font:700 28px Inter;font-variant-numeric:tabular-nums}.pr-timer span.over{color:var(--warm)}
+.pr-story{background:var(--pale);border-radius:10px;padding:10px 12px;font-size:14px}
+.pr-ready{display:flex;gap:8px;align-items:center;font-weight:600}.pr-nav{display:flex;gap:8px;flex-wrap:wrap}
+.set{margin-top:16px;display:grid;gap:14px}
+.set .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 16px}
+.set .grid .wide{grid-column:1/-1}
+.set dl{margin:0;display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr);gap:6px 14px;font-size:14px}
+.set dt{color:var(--mute)}.set dd{margin:0}
+.loc{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 12px;padding:8px 0;border-top:1px solid var(--rule)}
+.loc b{font-variant-numeric:tabular-nums;color:var(--peacock)}
+.tagl{display:flex;flex-wrap:wrap;gap:4px}.tagl span{font-size:12px;border:1px solid var(--rule);border-radius:999px;padding:1px 8px;background:var(--pale)}
+.onoff{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}.onoff.y{color:var(--good);border:1px solid var(--good)}.onoff.n{color:var(--mute);border:1px solid var(--rule)}
+@media(max-width:860px){.preplayout{grid-template-columns:1fr}.applist{position:static}.twocol,.star{grid-template-columns:1fr}}
+@media(max-width:900px){.insights{grid-template-columns:1fr}.more{grid-template-columns:1fr;padding:0 16px 16px}.set .grid{grid-template-columns:1fr}}
+@media(max-width:760px){
+  thead{display:none}
+  tr.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;padding:14px;border-bottom:1px solid var(--rule)}
+  tr.row td{border:0;padding:0}
+  tr.row td.c-co{grid-column:2}tr.row td.c-fit{grid-row:1/span 2}
+  tr.row td.c-st,tr.row td.c-pay,tr.row td.c-loc,tr.row td.c-src{grid-column:2}
+  tr.row td.c-chev{display:none}
+  .panel{grid-template-columns:1fr;padding:16px}
+  .rlform{grid-template-columns:1fr 1fr}.rcard{grid-template-columns:1fr}.rcard .side{align-items:flex-start;flex-direction:row;flex-wrap:wrap}
+  .stg{grid-template-columns:1fr 1fr}.set dl{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="mast" id="mast">
+  <span class="tab">Job search</span>
+  <h1>Loading your roles…</h1>
+  <p class="sub">Roles found by your job scout.</p>
+</header>
+<main id="root"></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+{
+const {useState,useEffect,useMemo,useCallback,useRef}=React;
+const html=htm.bind(React.createElement);
+const STATUSES=[["To review","#64748b"],["Shortlisted","#4f46e5"],["Applied","#0e7490"],["Recruiter screen","#b45309"],["Interviewing","#be185d"],["Offer","#15803d"],["Rejected","#94a3b8"],["Passed","#8b5cf6"]];
+const COLOR=Object.fromEntries(STATUSES);
+const ORDER=Object.fromEntries(STATUSES.map((s,i)=>[s[0],i]));
+const ACTIVE=["Applied","Recruiter screen","Interviewing","Offer"];
+const FOLLOW=["Applied","Recruiter screen","Interviewing"];
+const ARCHIVE=["Passed","Rejected"];
+const STAGES=["Recruiter screen","Hiring manager","Panel / technical","Executive","References"];
+const RESUMES=["","Leadership resume","General resume","Tailored for this role"];
+const REFS=["","Looking for one","Asked","Agreed to refer","Referral submitted","None available"];
+const AV=["#4f46e5","#0369a1","#0f766e","#b45309","#be185d","#7c3aed","#047857","#c2410c"];
+const OTHER="Other";
+const FIELD={"tech-product":"Tech and product roles","business":"Business roles","healthcare-education":"Healthcare and education roles","generic":"Roles"};
+const SEN={"executive":"executive","manager":"manager","ic":"individual contributor","early-career":"early-career"};
+const TYPES=["Full-time","Part-time","Contract","Contract-to-hire","Temporary","Internship"];
+const safeUrl=u=>typeof u==="string"&&u.startsWith("https://")?u:null;
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>ymd(new Date());
+const addDays=(s,n)=>{const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return ymd(d)};
+const daysSince=s=>{if(!/^\d{4}-\d\d-\d\d/.test(s||""))return null;return Math.round((new Date(today()+"T12:00:00")-new Date(String(s).slice(0,10)+"T12:00:00"))/864e5)};
+const fmtDate=s=>{if(!s)return "";const d=new Date(String(s).slice(0,10)+"T12:00:00");return isNaN(d)?s:d.toLocaleDateString(undefined,{month:"short",day:"numeric"})};
+const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+const initials=s=>String(s||"?").replace(/\(.*?\)/g,"").split(/[\s.]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const arr=a=>Array.isArray(a)?a:[];
+
+/* ---------- Settings-driven helpers ---------- */
+const locsOf=S=>arr(S&&S.locations).filter(l=>l&&l.label);
+function makeRegion(S){
+  const locs=locsOf(S);
+  return r=>{const l=String(r.location||"").toLowerCase();
+    const remote=/remote/.test(l)&&!/hybrid|on-site|onsite|in office|in-office/.test(l);
+    for(const p of locs){
+      const words=arr(p.match).map(w=>String(w).toLowerCase()).filter(Boolean);
+      const hit=words.length?words.some(w=>l.includes(w)):String(p.label).toLowerCase().split(/[\s/,()]+/).filter(w=>w.length>3).some(w=>l.includes(w));
+      if(!hit)continue;
+      const k=p.kind||"any";
+      if(k==="any"||(k==="remote"&&remote)||((k==="hybrid"||k==="onsite")&&!remote))return p.label;
+    }
+    return OTHER};
+}
+const locInfo=(S,label)=>{const i=locsOf(S).findIndex(l=>l.label===label);return i<0?null:{...locsOf(S)[i],rank:i}};
+const isDead=r=>(r.linkStatus==="closed"||r.linkStatus==="changed")&&!["Applied","Recruiter screen","Interviewing","Offer","Rejected"].includes(r.status);
+
+const SYM={CAD:"CA$",USD:"US$",GBP:"£",EUR:"€",AED:"AED ",AUD:"A$",INR:"₹",SGD:"S$"};
+const num=(n,u)=>{let v=parseFloat(String(n).replace(/,/g,""));if(!isFinite(v))return null;u=(u||"").toUpperCase();if(u==="K")v*=1e3;else if(u==="M")v*=1e6;else if(v<1000)v*=1e3;return v};
+function fxOf(S,usd){const home=(S&&S.pay&&S.pay.currency)||"CAD";const fx={...((S&&S.pay&&S.pay.fx)||{})};if(+usd>0)fx.USD=+usd;fx[home]=1;if(!fx.AED&&fx.USD)fx.AED=fx.USD/3.6725;return {home,fx}}
+function payTop(r,S,usd,region){
+  const t=String(r.pay||"");if(!t)return null;
+  const est=/^not (posted|shown)/i.test(t)||/estimat|typical/i.test(t);
+  const m=t.match(/(CA\$|C\$|CAD|US\$|USD|AED|GBP|£|EUR|€|A\$|AUD|S\$|SGD|INR|₹|\$)\s?(\d[\d.,]*)\s?([KkMm])?(?:\s*[–-]\s*(?:CA\$|US\$|AED\s?|£|€|A\$|\$)?(\d[\d.,]*)\s?([KkMm])?)?\s*(\/\s?(?:month|mo)\b|per month|a month|\/\s?(?:hr|hour|h)\b|per hour|an hour|hourly|\/\s?day\b|per day|a day|daily)?/i);
+  if(!m)return null;
+  const {home,fx}=fxOf(S,usd);
+  let cur=m[1].toUpperCase().trim();
+  cur={"CA$":"CAD","C$":"CAD","US$":"USD","£":"GBP","€":"EUR","A$":"AUD","S$":"SGD","₹":"INR"}[cur]||cur;
+  if(cur==="$")cur=home==="CAD"||home==="AUD"||home==="SGD"?(region===OTHER?"USD":home):"USD";
+  const unitTxt=String(m[6]||"").toLowerCase();
+  const unit=/h/.test(unitTxt)&&!/month/.test(unitTxt)?"hr":/day|daily/.test(unitTxt)?"day":/mo/.test(unitTxt)?"month":"year";
+  const raw=x=>{let v=parseFloat(String(x).replace(/,/g,""));return isFinite(v)?v:null};
+  const kOrRaw=(x,u)=>unit==="year"?num(x,u):(u?num(x,u):raw(x));
+  const top=m[4]?kOrRaw(m[4],m[5]||m[3]):kOrRaw(m[2],m[3]||m[5]);
+  if(top==null)return null;
+  const rate=fx[cur];if(!rate)return null;
+  const pay=(S&&S.pay)||{};
+  const mult=unit==="hr"?(+pay.hours_per_year||2080):unit==="day"?(+pay.days_per_year||230):unit==="month"?12:1;
+  const li=locInfo(S,region);
+  return {v:top*mult*rate,est,taxFree:!!(li&&li.tax_free),home,unit};
+}
+const k=(v,home)=>(SYM[home]||home+" ")+(v>=1e6?(v/1e6).toFixed(2).replace(/0$/,"")+"M":Math.round(v/1e3)+"K");
+
+/* ---------- Masthead ---------- */
+function Mast({roles,status,setStatus,state,newCount,due,S}){
+  const n=roles.length,active=roles.filter(r=>ACTIVE.includes(r.status)).length,shortl=roles.filter(r=>r.status==="Shortlisted").length;
+  const counts=STATUSES.map(([s,c])=>[s,c,roles.filter(r=>(r.status||"To review")===s).length]).filter(x=>x[2]);
+  const se=S&&S.search||{},lv=arr(se.titles).length?arr(se.titles):arr(se.levels),fo=arr(se.focus_primary),lc=locsOf(S),p=S&&S.pay||{};
+  const et=arr(se.employment_types).map(x=>String(x).replace(/-/g," ")).join(" and ");
+  const sub=S?[lv.length?lv.slice(0,4).join(", ")+(lv.length>4?" and more":"")+" roles":(FIELD[se.field]||"Roles")+(arr(se.seniority).length?` at ${arr(se.seniority).map(x=>SEN[x]||x).join(" and ")} level`:""),fo.length?` in ${fo.slice(0,3).join(", ")}`:"",et?` (${et})`:"",".",lc.length?` ${lc[0].label} first${lc.length>1?`, then ${lc.slice(1,3).map(l=>l.label).join(", ")}`:""}.`:"",p.floor?` Roles whose top of range is under ${k(+p.floor,p.currency||"CAD")} are left out.`:""].join(""):"Run the job scout once to set up your search; your settings appear in the Settings tab.";
+  return html`
+    <span class="tab">Job search${S&&S.profile&&S.profile.name?` · ${S.profile.name}`:""}</span>
+    <h1>${n?`${n} roles tracked${newCount?`, ${newCount} new`:""}${active?`, ${active} in play`:""}`:state==="loading"?"Loading your roles…":state==="signedout"?"Sign in to see your roles":"No roles yet"}</h1>
+    <p class="sub">${sub}</p>
+    <div class="kpis">
+      <div class="kpi"><b>${newCount}</b><span>New since last visit</span></div>
+      <div class="kpi"><b>${shortl}</b><span>Shortlisted</span></div>
+      <div class="kpi"><b>${active}</b><span>Applied or further</span></div>
+      <div class="kpi"><b>${due}</b><span>Follow-ups due</span></div>
+    </div>
+    <div class="pipe" aria-hidden="true">${counts.map(([s,c,x])=>html`<i key=${s} style=${{flex:x,background:c}}></i>`)}</div>
+    <div class="keys">${counts.map(([s,c,x])=>html`<button key=${s} class=${status===s?"on":""} onClick=${()=>setStatus(status===s?"":s)} aria-pressed=${status===s}><em style=${{background:c}}></em>${s} ${x}</button>`)}</div>`;
+}
+
+/* ---------- Funnel and weekly pace ---------- */
+const stageHit=(r,names)=>names.some(n=>r.stages&&r.stages[n]&&r.stages[n].date);
+function Insights({roles,goal,setGoal}){
+  const applied=roles.filter(r=>r.applied||ACTIVE.includes(r.status));
+  const screens=roles.filter(r=>["Recruiter screen","Interviewing","Offer"].includes(r.status)||stageHit(r,STAGES));
+  const onsites=roles.filter(r=>r.status==="Offer"||stageHit(r,["Panel / technical","Executive"]));
+  const steps=[["Tracked",roles.length],["Reviewed",roles.filter(r=>(r.status||"To review")!=="To review").length],["Shortlisted+",roles.filter(r=>r.status&&!["To review","Passed"].includes(r.status)).length],["Applied",applied.length],["Screens",screens.length],["Onsites",onsites.length],["Offers",roles.filter(r=>r.status==="Offer").length]];
+  const max=Math.max(1,steps[0][1]);
+  const now=new Date(today()+"T12:00:00"),mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
+  const weeks=[];for(let i=7;i>=0;i--){const s=new Date(mon);s.setDate(mon.getDate()-7*i);const e=new Date(s);e.setDate(s.getDate()+7);weeks.push({s:ymd(s),e:ymd(e),n:0})}
+  roles.forEach(r=>{if(!r.applied)return;const w=weeks.find(w=>r.applied>=w.s&&r.applied<w.e);if(w)w.n++});
+  const g=Math.max(1,+goal||5),top=Math.max(g,...weeks.map(w=>w.n))*1.15;
+  return html`<div class="insights">
+    <div class="card"><h3>Funnel</h3><div class="fun">${steps.map(([l,n])=>html`<${React.Fragment} key=${l}><span>${l}</span><i style=${{width:`${n/max*100}%`}}></i><span class="n">${n}</span></${React.Fragment}>`)}</div></div>
+    <div class="card"><h3>Applications per week</h3>
+      <div class="pace"><span class="goal" style=${{bottom:`${g/top*100}%`}}></span>
+        ${weeks.map(w=>html`<div key=${w.s} title=${`Week of ${fmtDate(w.s)}: ${w.n}`}><span>${w.n||""}</span><i class=${w.n>=g?"hit":""} style=${{height:`${w.n/top*100}%`}}></i><span>${fmtDate(w.s)}</span></div>`)}</div>
+      <div class="pace-meta"><span>This week ${weeks[weeks.length-1].n} of ${g}</span>
+        <label>Weekly goal <input type="number" min="1" max="30" value=${goal} onInput=${e=>setGoal(e.target.value)} aria-label="Weekly application goal"/></label></div>
+    </div></div>`;
+}
+
+/* ---------- Editable fields ---------- */
+function Field({label,value,type="text",onSave,placeholder,options,area}){
+  const [v,setV]=useState(value||"");
+  useEffect(()=>setV(value||""),[value]);
+  const save=()=>{if((v||"")!==(value||""))onSave(v)};
+  let input;
+  if(options)input=html`<select value=${v} onChange=${e=>{setV(e.target.value);onSave(e.target.value)}}>${options.map(o=>html`<option key=${o} value=${o}>${o||"—"}</option>`)}</select>`;
+  else if(area)input=html`<textarea value=${v} placeholder=${placeholder} onInput=${e=>setV(e.target.value)} onBlur=${save}></textarea>`;
+  else input=html`<input type=${type} value=${v} placeholder=${placeholder} onInput=${e=>setV(e.target.value)} onBlur=${save} onKeyDown=${e=>{if(e.key==="Enter"&&type!=="date")e.target.blur()}} onChange=${type==="date"?(e=>{setV(e.target.value);onSave(e.target.value)}):undefined}/>`;
+  return html`<label class="fld"><span>${label}</span>${input}</label>`;
+}
+const LinkField=({label,value,onSave})=>html`<div>
+  <${Field} label=${label} type="url" value=${value} placeholder="https://…" onSave=${v=>onSave(v.trim()&&!/^https:\/\//.test(v.trim())?"https://"+v.trim().replace(/^http:\/\//,""):v.trim())}/>
+  ${safeUrl(value)?html`<a class="small" href=${value} target="_blank" rel="noopener" style=${{display:"block",marginTop:-4,marginBottom:8}}>Open ↗</a>`:null}</div>`;
+
+function Contacts({r,save}){
+  const list=arr(r.contacts);
+  const [f,setF]=useState({name:"",title:"",linkedin:"",last:""});
+  const add=()=>{if(!f.name.trim())return;save({contacts:[...list,{name:f.name.trim(),title:f.title.trim(),linkedin:f.linkedin.trim(),last:f.last}]});setF({name:"",title:"",linkedin:"",last:""})};
+  const upd=(i,patch)=>save({contacts:list.map((c,j)=>j===i?{...c,...patch}:c)});
+  return html`<div>
+    ${list.map((c,i)=>html`<div class="ct" key=${i}>
+      <button class="x" onClick=${()=>save({contacts:list.filter((_,j)=>j!==i)})}>Remove</button>
+      <b>${c.name}</b>${c.title?html` · <span>${c.title}</span>`:null}
+      ${safeUrl(c.linkedin)?html`<div><a href=${c.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a></div>`:null}
+      <label class="fld" style=${{marginTop:6,marginBottom:0}}><span>Last contact</span><input type="date" value=${c.last||""} onChange=${e=>upd(i,{last:e.target.value})}/></label>
+    </div>`)}
+    <div class="ct">
+      <label class="fld"><span>Name</span><input value=${f.name} onInput=${e=>setF({...f,name:e.target.value})}/></label>
+      <label class="fld"><span>Role</span><input value=${f.title} onInput=${e=>setF({...f,title:e.target.value})} placeholder="Recruiter, hiring manager…"/></label>
+      <label class="fld"><span>LinkedIn URL</span><input type="url" value=${f.linkedin} onInput=${e=>setF({...f,linkedin:e.target.value})}/></label>
+      <label class="fld"><span>Last contact</span><input type="date" value=${f.last} onChange=${e=>setF({...f,last:e.target.value})}/></label>
+      <button class="btn" onClick=${add}>+ Add contact</button>
+    </div></div>`;
+}
+function StageNote({value,onSave,label}){
+  const [v,setV]=useState(value);useEffect(()=>setV(value),[value]);
+  return html`<input value=${v} placeholder="Notes" aria-label=${label} onInput=${e=>setV(e.target.value)} onBlur=${()=>{if(v!==value)onSave(v)}} onKeyDown=${e=>{if(e.key==="Enter")e.target.blur()}}/>`;
+}
+function Stages({r,save}){
+  const st=r.stages&&typeof r.stages==="object"?r.stages:{};
+  const set=(name,patch)=>save({stages:{...st,[name]:{...(st[name]||{}),...patch}}});
+  return html`<div>${STAGES.map(n=>html`<div class="stg" key=${n}><span>${n}</span>
+    <input type="date" value=${(st[n]&&st[n].date)||""} onChange=${e=>set(n,{date:e.target.value})} aria-label=${`${n} date`}/>
+    <${StageNote} value=${(st[n]&&st[n].notes)||""} onSave=${v=>set(n,{notes:v})} label=${`${n} notes`}/></div>`)}</div>`;
+}
+
+/* ---------- Row ---------- */
+function StatusPill({r,canWrite,onStatus}){
+  const st=r.status||"To review",c=COLOR[st]||COLOR["To review"];
+  return html`<label class="pill" style=${{background:c+"22",color:c,border:`1px solid ${c}55`}} onClick=${e=>e.stopPropagation()}>
+    <span style=${{width:8,height:8,borderRadius:"50%",background:c}}></span>
+    <select value=${st} disabled=${!canWrite} aria-label=${`Status for ${r.company}`} onChange=${e=>onStatus(r,e.target.value)}>${STATUSES.map(([s])=>html`<option key=${s} value=${s}>${s}</option>`)}</select> ▾</label>`;
+}
+function Row({r,open,toggle,canWrite,onStatus,onHide,save,isNew,usd,S,region}){
+  const url=safeUrl(r.url),fit=+r.fit||0,fc=fit>=5?"var(--good)":fit>=4?"var(--sea)":"var(--mute)";
+  const st=r.status||"To review",dim=ARCHIVE.includes(st);
+  const age=daysSince(r.posted||r.found),stale=age!=null&&age>21&&["To review","Shortlisted"].includes(st);
+  const due=FOLLOW.includes(st)&&r.followUp&&r.followUp<=today();
+  const reg=region(r),p=payTop(r,S,usd,reg);
+  const stagesDone=STAGES.filter(n=>r.stages&&r.stages[n]&&r.stages[n].date).length;
+  const sv=patch=>save(r,patch);
+  return html`<${React.Fragment}>
+    <tr class=${`row${dim?" dim":""}${open?" open":""}`} onClick=${toggle} aria-expanded=${open} id=${"row-"+r.id}>
+      <td class="c-fit"><div class="dial" style=${{"--p":fit*20,"--c":fc}}><span>${fit||"–"}</span></div></td>
+      <td class="c-co"><div class="co"><div class="av" style=${{background:AV[hash(r.company)%AV.length]}}>${initials(r.company)}</div>
+        <div><b>${r.company}${isNew?html`<span class="newb">NEW</span>`:null}</b>
+          ${r.referralStatus&&r.referralStatus!=="None available"?html`<span class="refb">Referral: ${r.referralStatus}</span>`:null}
+          ${r.linkStatus==="closed"?html`<span class="deadb">Posting closed · checked ${fmtDate(r.linkChecked)}</span>`:r.linkStatus==="changed"?html`<span class="deadb">Link now shows a different role</span>`:null}
+          ${url?html`<a href=${url} target="_blank" rel="noopener" onClick=${e=>e.stopPropagation()}>${r.role} ↗</a>`:html`<span>${r.role}</span>`}</div></div></td>
+      <td class="c-st"><${StatusPill} r=${r} canWrite=${canWrite} onStatus=${onStatus}/>
+        ${canWrite?html`<div class="qa" onClick=${e=>e.stopPropagation()}>${st==="To review"&&!r.hidden?html`<button class="sl" onClick=${()=>onStatus(r,"Shortlisted")}>★ Shortlist</button><button class="sk" onClick=${()=>onStatus(r,"Passed")}>Skip</button>`:null}<button class=${r.hidden?"sl":"sk"} onClick=${()=>onHide(r,!r.hidden)}>${r.hidden?"↺ Unhide":"✕ Hide"}</button></div>`:null}
+        ${r.applied?html`<div class="small">Applied ${fmtDate(r.applied)}${r.resumeUsed?` · ${r.resumeUsed}`:""}</div>`:null}
+        ${FOLLOW.includes(st)&&r.followUp?html`<div class=${`fu${due?" due":""}`}>${due?"Follow up now":"Follow up"} · ${fmtDate(r.followUp)}</div>`:null}
+        ${stagesDone?html`<div class="dots">${STAGES.map(n=>html`<i key=${n} class=${r.stages&&r.stages[n]&&r.stages[n].date?"on":""}></i>`)}</div>`:null}</td>
+      <td class="c-pay pay">${r.pay}<div class="small">${r.payVsFloor}</div>
+        ${p?html`<div class=${`cad${p.est?" est":""}`}>${p.est?"≈ ":"Top "}${k(p.v,p.home)}/yr${p.unit!=="year"?` (from ${p.unit==="hr"?"hourly":p.unit==="day"?"day rate":"monthly"})`:""}${p.taxFree?" · tax-free":""}</div>`:null}</td>
+      <td class="c-loc">${r.location}<div class="small">${[reg,r.level,r.employmentType&&r.employmentType!=="Full-time"?r.employmentType+(r.contractLength?` (${r.contractLength})`:""):""].filter(Boolean).join(" · ")}</div></td>
+      <td class="c-src"><span class="src">${r.source||"Web"}</span><div class=${`age${stale?" stale":""}`}>${age==null?"":r.posted?`Posted ${age}d ago`:`Found ${age}d ago`}${stale?" · check open":""}</div></td>
+      <td class="c-chev"><span class="chev">›</span></td>
+    </tr>
+    ${open?html`<tr class="detail"><td colSpan="7" onClick=${e=>e.stopPropagation()}>
+      <div class="panel">
+        <div><h4>Why it fits</h4><p>${r.why}</p></div>
+        <div><h4>Gaps and risks</h4><p class="gap">${r.gaps}</p></div>
+        <div><h4>Next step</h4><p>${r.next}</p>${url?html`<p style=${{marginTop:8}}><a href=${url} target="_blank" rel="noopener">Open the posting ↗</a></p>`:null}</div>
+      </div>
+      ${canWrite?html`<div class="more">
+        <div><h4>Application</h4>
+          <${Field} label="Referral" area value=${r.referral} placeholder="Who can refer you and what you asked" onSave=${v=>sv({referral:v})}/>
+          <${Field} label="Referral status" value=${r.referralStatus} options=${REFS} onSave=${v=>sv({referralStatus:v})}/>
+          <${Field} label="Resume used" value=${r.resumeUsed} options=${RESUMES} onSave=${v=>sv({resumeUsed:v})}/>
+          <${Field} label="Applied on" type="date" value=${r.applied} onSave=${v=>sv(v?{applied:v,...(r.followUp?{}:{followUp:addDays(v,7)})}:{applied:null})}/>
+          <${Field} label="Follow up by" type="date" value=${r.followUp} onSave=${v=>sv({followUp:v||null})}/>
+          <${LinkField} label="Tailored resume link" value=${r.resumeUrl} onSave=${v=>sv({resumeUrl:v})}/>
+          <${LinkField} label="Cover note link" value=${r.coverUrl} onSave=${v=>sv({coverUrl:v})}/>
+          <${Field} label="Notes" area value=${r.notes} onSave=${v=>sv({notes:v})}/>
+        </div>
+        <div><h4>Contacts</h4><${Contacts} r=${r} save=${sv}/></div>
+        <div><h4>Interview stages</h4><${Stages} r=${r} save=${sv}/></div>
+      </div>`:null}
+    </td></tr>`:null}
+  </${React.Fragment}>`;
+}
+
+/* ---------- Apply-next ranking ---------- */
+function priority(r,S,usd,region){
+  let p=(+r.fit||0)*10;const why=[];
+  if(r.status==="Shortlisted"){p+=12;why.push("shortlisted")}
+  if(r.source==="Recruiter"){p+=12;why.push("recruiter lead")}
+  if(["Agreed to refer","Referral submitted"].includes(r.referralStatus)){p+=10;why.push("referral ready")}
+  const reg=region(r),li=locInfo(S,reg),n=locsOf(S).length;
+  if(li){p+=Math.max(0,8-li.rank*3);if(li.rank===0)why.push(reg)}else p-=8;
+  const c=payTop(r,S,usd,reg),pay=S&&S.pay||{};
+  if(c&&!c.est){if(pay.target&&c.v>=+pay.target){p+=6;why.push("pay meets target")}else if(pay.floor&&c.v<+pay.floor)p-=6}
+  const age=daysSince(r.posted||r.found);
+  if(age!=null&&age>30)p-=6;else if(age!=null&&age<=10){p+=3;why.push("fresh posting")}
+  return {p,why:why.slice(0,3).join(", ")};
+}
+function ApplyNext({roles,S,usd,region,jump}){
+  const c=roles.filter(r=>["To review","Shortlisted"].includes(r.status||"To review")).map(r=>({r,...priority(r,S,usd,region)})).sort((a,b)=>b.p-a.p).slice(0,5);
+  if(!c.length)return null;
+  return html`<div class="card nextc"><h3>Apply next</h3><ol>${c.map(({r,why},i)=>html`<li key=${r.id}><b class="rank">${i+1}</b><button class="chip" onClick=${()=>jump(r.id)}>${r.company} · ${r.role}</button><span class="small">${why||`fit ${r.fit}`}</span></li>`)}</ol>
+  <p class="small" style=${{margin:"6px 0 0"}}>Ranked by fit, shortlist, referral, your location order, pay and freshness.</p></div>`;
+}
+
+/* ---------- Inbox highlights ---------- */
+const HL_LABEL={rejected:"Rejected",offer:"Offer",interview:"Interview","next-step":"Next step",received:"Received"};
+function Highlights({items,roles,jump}){
+  const recent=[...items].filter(x=>{const d=daysSince(x.emailDate);return d==null||d<=30}).sort((a,b)=>String(b.emailDate||"").localeCompare(String(a.emailDate||"")));
+  if(!recent.length)return null;
+  const outcomes=recent.filter(x=>x.type&&x.type!=="received"),acks=recent.filter(x=>x.type==="received");
+  return html`<div class="card hl"><h3>Inbox highlights · last 30 days</h3>
+    ${outcomes.length?html`<ul>${outcomes.map(x=>html`<li key=${x.id}>
+      <span class=${`tag t-${x.type}`}>${HL_LABEL[x.type]||x.type}</span>
+      <div class="what">${roles.some(r=>r.id===x.roleId)?html`<button class="chip" onClick=${()=>jump(x.roleId)}>${x.company} · ${x.role}</button>`:html`<b>${x.company} · ${x.role}</b>`}${x.summary?html`<p>${x.summary}</p>`:null}</div>
+      <div class="when">${fmtDate(x.emailDate)}${safeUrl(x.gmailUrl)?html`<div><a href=${x.gmailUrl} target="_blank" rel="noopener">Open email ↗</a></div>`:null}</div></li>`)}</ul>`:html`<p class="small" style=${{margin:0}}>No replies yet beyond confirmations.</p>`}
+    ${acks.length?html`<p class="small" style=${{marginTop:10}}><b>Acknowledged:</b> ${acks.map(x=>`${x.company} (${fmtDate(x.emailDate)})`).join(", ")}</p>`:null}
+  </div>`;
+}
+
+/* ---------- CSV ---------- */
+function buildCSV(rows,S,usd,region){
+  const cols=["company","role","status","fit","pay","top","location","region","level","employmentType","contractLength","source","found","posted","applied","followUp","referralStatus","resumeUsed","contacts","url","why","gaps","next","notes"];
+  const esc=v=>{v=v==null?"":String(v);return /[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
+  return [cols.join(",")].concat(rows.map(r=>{const p=payTop(r,S,usd,region(r));return cols.map(c=>esc(
+    c==="top"?(p?Math.round(p.v):""):c==="region"?region(r):c==="contacts"?arr(r.contacts).map(x=>[x.name,x.title,x.linkedin].filter(Boolean).join(" / ")).join("; "):r[c])).join(",")})).join("\n");
+}
+
+/* ---------- Recruiter log ---------- */
+const CHANNELS=["LinkedIn","Email","Phone","Referral","Other"];
+const RSTATES=["New","Replied","Call booked","Call done","Moved to tracker","Not a fit"];
+const blankR=()=>({date:today(),recruiter:"",firm:"",company:"",role:"",channel:"LinkedIn",pay:"",notes:"",next:"",nextDate:""});
+function RecruiterLog({db,items,roles,S,setMsg}){
+  const [f,setF]=useState(blankR());const [show,setShow]=useState(false);
+  const set=(key,v)=>setF({...f,[key]:v});
+  const add=async()=>{if(!f.recruiter.trim()&&!f.company.trim()){setMsg("Add at least a recruiter or a company.");return}
+    try{await db.doc("recruiters/r-"+Date.now().toString(36)).set({...f,state:"New",created:new Date().toISOString()});setF(blankR());setShow(false)}catch(e){setMsg("Couldn't save that note.")}};
+  const upd=async(it,patch)=>{try{await db.doc("recruiters/"+it.id).update(patch)}catch(e){setMsg("Couldn't save that change.")}};
+  const toTracker=async it=>{
+    const slug=(String(it.company||it.firm||"role")+"-"+String(it.role||"role")).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)||("role-"+it.id);
+    const id=roles.some(r=>r.id===slug)?slug+"-"+it.id.slice(2,6):slug;
+    const loc=locsOf(S)[0];
+    try{await db.doc("roles/"+id).set({company:it.company||it.firm||"Unknown",role:it.role||"Role from recruiter",url:"",fit:3,status:"Shortlisted",pay:it.pay||"Not posted",employmentType:"",location:loc?`${loc.label} (confirm)`:"To confirm",level:"",payVsFloor:"Unknown",why:"Came from a recruiter approach.",gaps:"Details to confirm with the recruiter.",found:today(),posted:null,next:it.next||"Get the job description",applied:null,contact:null,source:"Recruiter",notes:it.notes||"",contacts:it.recruiter?[{name:it.recruiter,title:it.firm?`Recruiter, ${it.firm}`:"Recruiter",linkedin:"",last:it.date}]:[]});
+      await upd(it,{state:"Moved to tracker",roleId:id})}catch(e){setMsg("Couldn't add it to the tracker.")}};
+  const list=[...items].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  return html`<section class="rl" id="recruiters"><h2>Recruiter log</h2>
+    <p class="lead">Note every recruiter or referral conversation: who, which role, what pay they mentioned, and your next step.</p>
+    ${show?html`<div class="rlform">
+      <label class="fld"><span>Date</span><input type="date" value=${f.date} onChange=${e=>set("date",e.target.value)}/></label>
+      <label class="fld"><span>Recruiter</span><input value=${f.recruiter} onInput=${e=>set("recruiter",e.target.value)}/></label>
+      <label class="fld"><span>Agency or firm</span><input value=${f.firm} onInput=${e=>set("firm",e.target.value)}/></label>
+      <label class="fld"><span>Channel</span><select value=${f.channel} onChange=${e=>set("channel",e.target.value)}>${CHANNELS.map(c=>html`<option key=${c}>${c}</option>`)}</select></label>
+      <label class="fld"><span>Company</span><input value=${f.company} onInput=${e=>set("company",e.target.value)}/></label>
+      <label class="fld"><span>Role</span><input value=${f.role} onInput=${e=>set("role",e.target.value)}/></label>
+      <label class="fld"><span>Pay mentioned</span><input value=${f.pay} onInput=${e=>set("pay",e.target.value)}/></label>
+      <label class="fld"><span>Next step by</span><input type="date" value=${f.nextDate} onChange=${e=>set("nextDate",e.target.value)}/></label>
+      <label class="fld wide"><span>Notes</span><textarea value=${f.notes} onInput=${e=>set("notes",e.target.value)}></textarea></label>
+      <label class="fld wide"><span>Next step</span><input value=${f.next} onInput=${e=>set("next",e.target.value)}/></label>
+      <div class="acts"><button class="btn2" onClick=${add}>Save note</button><button class="btn" onClick=${()=>{setShow(false);setF(blankR())}}>Cancel</button></div>
+    </div>`:html`<button class="btn2" onClick=${()=>setShow(true)} disabled=${!db}>+ Log a recruiter conversation</button>`}
+    <div class="rlist">${list.map(it=>{const due=it.nextDate&&it.nextDate<=today()&&!["Moved to tracker","Not a fit"].includes(it.state);return html`<div class="rcard" key=${it.id}>
+      <div><h3>${it.company||it.firm||"Unknown company"}${it.role?` · ${it.role}`:""}</h3>
+        <div class="meta">${fmtDate(it.date)} · ${it.channel}${it.recruiter?` · ${it.recruiter}`:""}${it.firm?` (${it.firm})`:""}${it.pay?` · ${it.pay}`:""}</div>
+        ${it.notes?html`<p>${it.notes}</p>`:null}${it.next?html`<p class=${due?"due":""}><b>Next:</b> ${it.next}${it.nextDate?` · by ${fmtDate(it.nextDate)}`:""}</p>`:null}</div>
+      <div class="side"><select value=${it.state||"New"} onChange=${e=>upd(it,{state:e.target.value})} aria-label="Conversation status">${RSTATES.map(x=>html`<option key=${x}>${x}</option>`)}</select>
+        ${it.roleId?html`<span class="small">In tracker</span>`:html`<button class="btn" onClick=${()=>toTracker(it)}>Add to tracker →</button>`}</div></div>`})}
+      ${!list.length?html`<p class="small">No recruiter conversations yet.</p>`:null}</div></section>`;
+}
+
+/* ---------- Interview prep ---------- */
+const STAGE_ORDER={"Offer":0,"Interviewing":1,"Recruiter screen":2,"Applied":3};
+const STORY_STATES=["Needs your input","Draft","Ready"];
+const qKey=s=>"jt-pq-"+hash(s);
+const pending=s=>s.answersDone&&!(s.processedAt&&s.processedAt>=s.answersAt);
+function StoryCard({s,db,open,toggle,setMsg,sched}){
+  const save=async patch=>{try{await db.doc("stories/"+s.id).update({...patch,updatedAt:new Date().toISOString()})}catch(e){setMsg("Couldn't save that story change.")}};
+  const st=s.status||"Needs your input",col=st==="Ready"?"var(--good)":st==="Draft"?"var(--sea)":"var(--warn)";
+  return html`<div class="story" id=${"story-"+s.id}>
+    <button class="storyhead" onClick=${toggle} aria-expanded=${open}><span class="sdot" style=${{background:col}}></span><b>${s.title}</b><span class="small">${s.theme||""}</span>
+      <span class="spill" style=${{color:col,borderColor:col}}>${st}</span>${pending(s)?html`<span class="spill" style=${{color:"var(--sea)",borderColor:"var(--sea)"}}>Waiting for Claude</span>`:null}<span class="chev">${open?"▾":"▸"}</span></button>
+    ${open?html`<div class="storybody">
+      ${arr(s.questions).length?html`<p class="small"><b>Use it for:</b> ${s.questions.join(" · ")}</p>`:null}
+      ${s.gaps?html`<p class="gapnote"><b>Still needed:</b> ${s.gaps}</p>`:null}
+      ${arr(s.prompts).length?html`<div class="prompts"><h4>Questions for you <span class="small">(rough notes are fine)</span></h4>
+        ${s.prompts.map((p,i)=>html`<${Field} key=${i} label=${`${i+1}. ${p.q}`} area value=${p.a} onSave=${v=>save({prompts:s.prompts.map((x,j)=>j===i?{...x,a:v}:x),answersAt:new Date().toISOString()})}/>`)}
+        <label class="donebox"><input type="checkbox" checked=${!!s.answersDone} onChange=${e=>save({answersDone:e.target.checked,answersAt:new Date().toISOString()})}/> <span><b>Finished draft</b>: Claude can turn my answers into the final story</span></label>
+        <p class="small">${s.processedAt&&(!s.answersAt||s.processedAt>=s.answersAt)?`Claude wrote this story on ${fmtDate(s.processedAt)}. Review it and mark it Ready.`:s.answersDone?`Processed on the next job scout run (${sched}).`:"Tick the box when your answers are complete."}</p></div>`:null}
+      <div class="star">
+        <${Field} label="Situation" area value=${s.situation} onSave=${v=>save({situation:v})}/>
+        <${Field} label="Task (what you owned)" area value=${s.task} onSave=${v=>save({task:v})}/>
+        <${Field} label="Action (what you did)" area value=${s.action} onSave=${v=>save({action:v})}/>
+        <${Field} label="Result" area value=${s.result} onSave=${v=>save({result:v})}/>
+        <${Field} label="Lesson" area value=${s.lesson} onSave=${v=>save({lesson:v})}/>
+        <${Field} label="Status" value=${st} options=${STORY_STATES} onSave=${v=>save({status:v})}/>
+      </div></div>`:null}</div>`;
+}
+function Practice({items,stories,onClose}){
+  const [i,setI]=useState(0),[secs,setSecs]=useState(120),[run,setRun]=useState(false),[showStory,setShowStory]=useState(false);
+  const it=items[i]||{},key=qKey(it.q||"");
+  const [note,setNote]=useState(""),[ready,setReady]=useState(false);
+  useEffect(()=>{const v=ls.get(key,{});setNote(v.note||"");setReady(!!v.ready);setSecs(120);setRun(false);setShowStory(false)},[key]);
+  useEffect(()=>{if(!run)return;const t=setInterval(()=>setSecs(s=>s>0?s-1:0),1000);return()=>clearInterval(t)},[run]);
+  const persist=(n,r)=>ls.set(key,{note:n,ready:r});
+  const story=stories.find(s=>s.id===it.storyId);
+  return html`<div class="practice" role="dialog" aria-label="Practice mode">
+    <div class="pr-top"><b>Practice · ${i+1} of ${items.length}</b><button class="btn" onClick=${onClose}>Close ✕</button></div>
+    <p class="pr-q">${it.q}</p>${it.tip?html`<p class="small"><b>Angle:</b> ${it.tip}</p>`:null}
+    <div class="pr-timer"><span class=${secs===0?"over":""}>${Math.floor(secs/60)}:${pad(secs%60)}</span><button class="btn2" onClick=${()=>setRun(!run)}>${run?"Pause":"Start 2-min answer"}</button><button class="btn" onClick=${()=>{setSecs(120);setRun(false)}}>Reset</button></div>
+    ${story?html`<button class="btn" onClick=${()=>setShowStory(!showStory)}>${showStory?"Hide":"Show"} story: ${story.title}</button>${showStory?html`<div class="pr-story">${["situation","task","action","result"].map(f=>story[f]?html`<p key=${f}><b>${f[0].toUpperCase()+f.slice(1)}:</b> ${story[f]}</p>`:null)}</div>`:null}`:null}
+    <label class="fld"><span>Your notes (saved in this browser)</span><textarea value=${note} onInput=${e=>{setNote(e.target.value);persist(e.target.value,ready)}}></textarea></label>
+    <label class="pr-ready"><input type="checkbox" checked=${ready} onChange=${e=>{setReady(e.target.checked);persist(note,e.target.checked)}}/> I can answer this well</label>
+    <div class="pr-nav"><button class="btn2" disabled=${i===0} onClick=${()=>setI(i-1)}>← Previous</button><button class="btn2" onClick=${()=>setI(Math.floor(Math.random()*items.length))}>Random</button><button class="btn2" disabled=${i>=items.length-1} onClick=${()=>setI(i+1)}>Next →</button></div></div>`;
+}
+function Guide({r,stories,openStory,sched}){
+  const p=r.prep&&typeof r.prep==="object"?r.prep:null;
+  if(!p)return html`<div class="card"><h3>${r.company} · ${r.role}</h3><p>No prep guide yet. The job scout writes one on its next run (${sched}), or ask Claude: "prep ${r.company}".</p></div>`;
+  return html`<div class="guide">
+    <div class="card"><h3>${r.company} · ${r.role} <span class="small">· ${r.status}${p.updated?` · guide updated ${fmtDate(p.updated)}`:""}</span></h3>
+      ${p.brief?html`<h4>Company and role</h4><p class="pre">${p.brief}</p>`:null}${p.loop?html`<h4>Likely interview loop</h4><p class="pre">${p.loop}</p>`:null}${p.focus?html`<h4>What to emphasise</h4><p class="pre">${p.focus}</p>`:null}</div>
+    ${arr(p.questions).length?html`<div class="card"><h3>Likely questions → your stories</h3><ol class="qlist">${p.questions.map((q,i)=>{const s=stories.find(x=>x.id===q.storyId);return html`<li key=${i}><b>${q.q}</b>${q.tip?html`<div class="small">${q.tip}</div>`:null}${s?html`<button class="chip" onClick=${()=>openStory(s.id)}>Story: ${s.title}</button>`:null}</li>`})}</ol></div>`:null}
+    ${arr(p.study).length?html`<div class="card"><h3>What to study</h3><ul class="plain">${p.study.map((x,i)=>html`<li key=${i}>${x.topic||x}${safeUrl(x.url)?html` · <a href=${x.url} target="_blank" rel="noopener">resource ↗</a>`:null}</li>`)}</ul></div>`:null}
+    <div class="twocol">${arr(p.askThem).length?html`<div class="card"><h3>Questions to ask them</h3><ul class="plain">${p.askThem.map((x,i)=>html`<li key=${i}>${x}</li>`)}</ul></div>`:null}${p.pay?html`<div class="card"><h3>Pay and leverage</h3><p class="pre">${p.pay}</p></div>`:null}</div>
+    ${arr(p.sources).length?html`<p class="small">Sources: ${p.sources.filter(u=>safeUrl(u.url||u)).map((u,i)=>html`<a key=${i} href=${u.url||u} target="_blank" rel="noopener" style=${{marginRight:10}}>${u.title||"link"} ↗</a>`)}</p>`:null}</div>`;
+}
+function Prep({db,roles,stories,general,setMsg,sched}){
+  const active=roles.filter(r=>STAGE_ORDER[r.status]!=null).sort((a,b)=>STAGE_ORDER[a.status]-STAGE_ORDER[b.status]||String(b.applied||"").localeCompare(String(a.applied||"")));
+  const [sel,setSel]=useState(null),[openS,setOpenS]=useState(null),[practice,setPractice]=useState(null);
+  const cur=active.find(r=>r.id===sel)||active[0];
+  const roleQ=cur&&cur.prep?arr(cur.prep.questions):[];
+  const openStory=id=>{setOpenS(id);setTimeout(()=>{const el=document.getElementById("story-"+id);if(el)el.scrollIntoView({behavior:"smooth",block:"center"})},60)};
+  const sorted=[...stories].sort((a,b)=>(a.order||99)-(b.order||99));
+  return html`<div class="prep">
+    ${practice?html`<${Practice} items=${practice} stories=${stories} onClose=${()=>setPractice(null)}/>`:null}
+    <div class="preplayout">
+      <aside class="applist card"><h3>Your applications (${active.length})</h3>
+        ${active.length?active.map(r=>html`<button key=${r.id} class=${"appbtn"+(cur&&cur.id===r.id?" on":"")} onClick=${()=>setSel(r.id)}><b>${r.company}</b><span class="small">${r.role}</span><span class="spill" style=${{color:COLOR[r.status],borderColor:COLOR[r.status]}}>${r.status}</span></button>`):html`<p class="small">Roles appear here when you mark them Applied.</p>`}</aside>
+      <section class="prepmain">${cur?html`<${Guide} r=${cur} stories=${stories} openStory=${openStory} sched=${sched}/>`:null}
+        <div class="practicebar card"><h3>Practice</h3>
+          ${roleQ.length?html`<button class="btn2" onClick=${()=>setPractice(roleQ)}>Practise ${cur.company} questions (${roleQ.length})</button>`:null}
+          ${general.length?html`<button class="btn2" onClick=${()=>setPractice(general)}>Practise general questions (${general.length})</button>`:null}
+          <span class="small">2-minute timer, notes and a "ready" check for each question.</span></div></section>
+    </div>
+    <section class="card storybank"><h3>Story bank · ${stories.filter(s=>s.status==="Ready").length} of ${stories.length} ready</h3>
+      <p class="small">Answer a story's questions and tick <b>Finished draft</b>; the job scout turns your answers into Situation, Task, Action, Result. You can also edit those directly.</p>
+      ${sorted.map(s=>html`<${StoryCard} key=${s.id} s=${s} db=${db} open=${openS===s.id} toggle=${()=>setOpenS(openS===s.id?null:s.id)} setMsg=${setMsg} sched=${sched}/>`)}
+      ${!stories.length?html`<p class="small">No stories yet.</p>`:null}</section></div>`;
+}
+
+/* ---------- Settings (read-only view of settings/main) ---------- */
+const Tags=({a})=>arr(a).length?html`<div class="tagl">${arr(a).map((x,i)=>html`<span key=${i}>${x}</span>`)}</div>`:html`<span class="small">—</span>`;
+const OnOff=({on})=>html`<span class=${`onoff ${on?"y":"n"}`}>${on?"On":"Off"}</span>`;
+function Settings({S,sched}){
+  if(!S)return html`<div class="set"><div class="card"><h3>No settings yet</h3><p>Ask Claude to <b>"run the job scout"</b>. On the first run it asks about your target levels, focus, locations, pay and sources, and saves them here.</p></div></div>`;
+  const p=S.profile||{},s=S.search||{},pay=S.pay||{},src=S.sources||{},run=S.run||{},home=pay.currency||"CAD";
+  const money=v=>v?k(+v,home):"—";
+  const rateTxt=v=>v?`${SYM[home]||home+" "}${(+v).toLocaleString()}`:"—";
+  const packs=arr(S.stories&&S.stories.packs).length?S.stories.packs:arr(s.seniority);
+  const srcs=[["LinkedIn alerts (Gmail)",src.gmail_alerts,x=>arr(x.senders).join(", ")+` · last ${x.lookback_days||4} days`],["Dice",src.dice,x=>arr(x.keywords).join(" · ")],["ZipRecruiter",src.ziprecruiter,x=>`${x.country||""} · `+arr(x.roles).join(" · ")],["Indeed",src.indeed,x=>arr(x.queries).join(" · ")],["Web",src.web,x=>[...arr(x.boards),...arr(x.companies)].join(" · ")],[`International${src.international&&src.international.label?` (${src.international.label})`:""}`,src.international,x=>[...arr(x.queries),...arr(x.companies)].join(" · ")]];
+  return html`<div class="set">
+    <div class="card"><p style=${{margin:0}}>These are the settings your job scout uses. To change one, ask Claude, e.g. <b>"set my pay floor to 240K"</b> or <b>"add Seattle hybrid as my third location"</b>. Changes apply from the next run.</p></div>
+    <div class="card"><h3>Profile</h3><dl>
+      <dt>Name</dt><dd>${p.name||"—"}</dd><dt>Current role</dt><dd>${[p.current_title,p.current_employer].filter(Boolean).join(" at ")||"—"}${p.current_employer?html` <span class="small">(never added)</span>`:null}</dd>
+      <dt>Home</dt><dd>${[p.home_city,p.home_country].filter(Boolean).join(", ")||"—"}</dd><dt>Experience</dt><dd>${p.years_experience?`${p.years_experience}+ years`:"—"}</dd>
+      <dt>Can work in</dt><dd><${Tags} a=${p.work_authorization}/></dd><dt>Needs a visa in</dt><dd><${Tags} a=${p.needs_sponsorship_in}/></dd>
+      <dt>Licences</dt><dd><${Tags} a=${p.licences}/></dd>
+      <dt>Summary</dt><dd>${p.summary||"—"}</dd><dt>Highlights</dt><dd>${arr(p.highlights).length?html`<ul class="plain">${p.highlights.map((h,i)=>html`<li key=${i}>${h}</li>`)}</ul>`:"—"}</dd></dl></div>
+    <div class="card"><h3>What to look for</h3><dl>
+      <dt>Field</dt><dd>${FIELD[s.field]||s.field||"—"}</dd><dt>Seniority</dt><dd><${Tags} a=${arr(s.seniority).map(x=>SEN[x]||x)}/></dd>
+      <dt>Job titles</dt><dd>${arr(s.titles).length||arr(s.levels).length?html`<${Tags} a=${arr(s.titles).length?s.titles:s.levels}/>`:html`<span class="small">From the ${s.field||"field"} preset</span>`}</dd>
+      <dt>Stretch titles</dt><dd><${Tags} a=${arr(s.stretch_titles).length?s.stretch_titles:s.stretch_levels}/></dd><dt>Skip</dt><dd><${Tags} a=${s.skip}/></dd>
+      <dt>Best-fit focus</dt><dd><${Tags} a=${s.focus_primary}/></dd><dt>Second-best focus</dt><dd><${Tags} a=${s.focus_secondary}/></dd>
+      <dt>Industries to prefer / avoid</dt><dd><${Tags} a=${s.industries_prefer}/> <${Tags} a=${s.industries_avoid}/></dd>
+      <dt>Company stages</dt><dd><${Tags} a=${s.company_stages}/></dd><dt>Employment types</dt><dd><${Tags} a=${s.employment_types}/></dd>
+      <dt>Shortest contract</dt><dd>${s.contract_length_min_months?`${s.contract_length_min_months} months`:"Any length"}</dd>
+      <dt>Never add</dt><dd><${Tags} a=${s.exclude_companies}/></dd><dt>Always check</dt><dd><${Tags} a=${s.watch_companies}/></dd>
+      <dt>Max posting age</dt><dd>${s.max_posting_age_days||30} days</dd><dt>Minimum fit to add</dt><dd>${s.min_fit_to_add||2} of 5</dd><dt>New roles per run</dt><dd>${s.target_new_per_run||"3-8"}</dd>
+      <dt>Languages</dt><dd><${Tags} a=${s.languages}/></dd><dt>Max travel</dt><dd>${s.max_travel||"No limit"}</dd></dl></div>
+    <div class="card"><h3>Locations, best first</h3>
+      ${locsOf(S).map((l,i)=>html`<div class="loc" key=${i}><b>${i+1}</b><div><b style=${{color:"var(--ink)"}}>${l.label}</b><div class="small">${l.kind||"any"}${arr(l.match).length?` · matches ${l.match.join(", ")}`:""}</div></div><div class="small">${l.relocation?"Relocation":""}${l.tax_free?" · tax-free":""}</div></div>`)}
+      <p class="small" style=${{margin:"8px 0 0"}}>Anywhere else: ${S.other_locations==="remote-only"?"added only if fully remote is allowed":"skipped"}.</p></div>
+    <div class="card"><h3>Pay</h3><dl>
+      <dt>Home currency</dt><dd>${home}</dd><dt>Target</dt><dd>${money(pay.target)}${pay.target_usd?` · US$${Math.round(pay.target_usd/1e3)}K for US roles`:""}</dd>
+      <dt>Hard floor (top of range, annual)</dt><dd>${money(pay.floor)}</dd>
+      <dt>Hourly floor</dt><dd>${pay.hourly_floor?rateTxt(pay.hourly_floor)+"/hr":"—"}</dd><dt>Day-rate floor</dt><dd>${pay.day_rate_floor?rateTxt(pay.day_rate_floor)+"/day":"—"}</dd>
+      <dt>Annualizing</dt><dd>${pay.hours_per_year||2080} hours or ${pay.days_per_year||230} days a year</dd>
+      <dt>Sales roles compared on</dt><dd>${pay.compare_sales_on==="ote"?"OTE (base + commission)":"Base salary"}</dd>
+      <dt>Roles with no posted pay</dt><dd>${pay.allow_unposted===false?"Skipped":"Allowed"}</dd>
+      <dt>Exchange rates</dt><dd>${Object.entries(pay.fx||{}).map(([c,v])=>`1 ${c} = ${v} ${home}`).join(" · ")||"—"}</dd></dl></div>
+    <div class="card"><h3>Sources</h3><dl>${srcs.map(([n,x,f])=>html`<${React.Fragment} key=${n}><dt>${n}</dt><dd><${OnOff} on=${x&&x.on}/> ${x&&x.on?html`<span class="small">${f(x)}</span>`:null}</dd></${React.Fragment}>`)}</dl></div>
+    <div class="card"><h3>Each run</h3><dl>
+      <dt>Schedule</dt><dd>${sched}</dd>
+      <dt>Link check</dt><dd><${OnOff} on=${run.link_check&&run.link_check.on}/> <span class="small">up to ${(run.link_check||{}).max_per_run||25} a run, every ${(run.link_check||{}).recheck_days||6} days</span></dd>
+      <dt>Prep guides</dt><dd><${OnOff} on=${run.prep_guides&&run.prep_guides.on}/> <span class="small">up to ${(run.prep_guides||{}).max_per_run||3} a run</span></dd>
+      <dt>Story bank</dt><dd><${OnOff} on=${run.story_bank&&run.story_bank.on}/> ${packs.length?html`<span class="small">packs: ${packs.map(x=>SEN[x]||x).join(", ")}</span>`:null}</dd>
+      <dt>Inbox replies</dt><dd><${OnOff} on=${run.inbox_replies&&run.inbox_replies.on}/></dd>
+      <dt>Notify me</dt><dd>${[run.notify&&run.notify.new_roles?"new roles":"",run.notify&&run.notify.follow_ups_due?"follow-ups due":""].filter(Boolean).join(", ")||"never"}${run.notify&&run.notify.quiet_when_nothing_new?", quiet when nothing is new":""}</dd></dl></div>
+  </div>`;
+}
+
+/* ---------- App ---------- */
+const maxStamp=a=>a.filter(v=>typeof v==="string"&&/^\d{4}-\d\d-\d\d/.test(v)).sort().pop()||null;
+const fmtStamp=v=>{if(!v)return "—";if(!v.includes("T"))return fmtDate(v);const d=new Date(v);return isNaN(d)?v:d.toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})};
+function App(){
+  const saved=useMemo(()=>ls.get("jt-filters",{}),[]);
+  const [all,setAll]=useState([]),[db,setDb]=useState(null),[state,setState]=useState("loading"),[msg,setMsg]=useState("");
+  const [q,setQ]=useState(saved.q||""),[status,setStatus]=useState(saved.status||""),[minFit,setMinFit]=useState(saved.minFit||"0"),[loc,setLoc]=useState(saved.loc||""),[sort,setSort]=useState(saved.sort||"fit"),[etype,setEtype]=useState(saved.etype||"");
+  const [open,setOpen]=useState(null),[showArch,setShowArch]=useState(false),[showHid,setShowHid]=useState(false);
+  const [goal,setGoal]=useState(()=>ls.get("jt-goal",5)),[usdOverride,setUsd]=useState(()=>ls.get("jt-usd",""));
+  const [newIds,setNewIds]=useState(()=>new Set());const seenRef=useRef(null);
+  const [recs,setRecs]=useState([]),[updates,setUpdates]=useState([]),[stories,setStories]=useState([]),[general,setGeneral]=useState([]),[scoutRun,setScoutRun]=useState(null),[S,setS]=useState(null);
+  const [view,setView]=useState(()=>ls.get("jt-view","roles"));
+  const [dl,setDl]=useState(null);
+  useEffect(()=>{let a=true;claude.use("downloads").then(d=>{if(a)setDl(d)}).catch(()=>{});return()=>{a=false}},[]);
+  useEffect(()=>ls.set("jt-filters",{q,status,minFit,sort,loc,etype}),[q,status,minFit,sort,loc,etype]);
+  useEffect(()=>ls.set("jt-goal",goal),[goal]);useEffect(()=>ls.set("jt-view",view),[view]);useEffect(()=>ls.set("jt-usd",usdOverride),[usdOverride]);
+  const usd=+usdOverride>0?+usdOverride:null;
+  const region=useMemo(()=>makeRegion(S),[S]);
+  const sched=(S&&S.run&&S.run.schedule_text)||"its next scheduled run";
+
+  useEffect(()=>{
+    let subs=[],alive=true;
+    const timer=setTimeout(()=>{if(alive)setMsg("The tracker is taking a while to load. Check that you're signed in to Claude.")},10000);
+    (async()=>{
+      let d=null;try{d=await claude.use("db")}catch(e){}
+      if(!alive)return;
+      if(!d){clearTimeout(timer);setState("signedout");return}
+      setDb(d);
+      subs.push(d.collection("roles").onSnapshot(snap=>{
+        clearTimeout(timer);setMsg("");
+        const rows=snap.docs.map(x=>({id:x.id,...x.data()})),ids=rows.map(r=>r.id);
+        if(seenRef.current===null){seenRef.current=new Set(ls.get("jt-seen",null)||ids);ls.set("jt-seen",ids)}
+        setNewIds(new Set(ids.filter(id=>!seenRef.current.has(id))));setAll(rows);setState("ready");
+      },()=>{clearTimeout(timer);setState("error")}));
+      subs.push(d.collection("settings").onSnapshot(snap=>{const m=snap.docs.find(x=>x.id==="main");setS(m?m.data():null)},()=>{}));
+      subs.push(d.collection("stories").onSnapshot(snap=>setStories(snap.docs.map(x=>({id:x.id,...x.data()}))),()=>{}));
+      subs.push(d.collection("meta").onSnapshot(snap=>{const qd=snap.docs.find(x=>x.id==="questions");setGeneral(qd?arr(qd.data().items):[]);const st=snap.docs.find(x=>x.id==="status");setScoutRun(st?st.data().lastRun||null:null)},()=>{}));
+      subs.push(d.collection("recruiters").onSnapshot(snap=>setRecs(snap.docs.map(x=>({id:x.id,...x.data()}))),()=>{}));
+      subs.push(d.collection("updates").onSnapshot(snap=>setUpdates(snap.docs.map(x=>({id:x.id,...x.data()}))),()=>{}));
+    })();
+    return()=>{alive=false;clearTimeout(timer);subs.forEach(u=>{try{u()}catch(e){}})};
+  },[]);
+
+  const roles=useMemo(()=>all.filter(r=>!isDead(r)&&!r.hidden),[all]);
+  const hiddenRoles=useMemo(()=>all.filter(r=>!isDead(r)&&r.hidden),[all]);
+  const deadN=all.filter(isDead).length;
+  const save=useCallback(async(r,patch)=>{if(!db)return;try{await db.doc("roles/"+r.id).update({...patch,updatedAt:new Date().toISOString()})}catch(e){setMsg("Couldn't save that change. You may need edit access to this page.")}},[db]);
+  const onStatus=useCallback((r,val)=>{if(val===(r.status||"To review"))return;const patch={status:val};
+    if(val==="Applied"&&!r.applied){patch.applied=today();if(!r.followUp)patch.followUp=addDays(today(),7)}
+    if(["Recruiter screen","Interviewing"].includes(val))patch.followUp=r.followUp&&r.followUp>today()?r.followUp:addDays(today(),5);
+    save(r,patch)},[save]);
+  const onHide=useCallback((r,v)=>save(r,v?{hidden:true,hiddenAt:today()}:{hidden:false,hiddenAt:null}),[save]);
+  const markSeen=()=>{seenRef.current=new Set([...(seenRef.current||[]),...roles.map(r=>r.id)]);ls.set("jt-seen",[...seenRef.current]);setNewIds(new Set())};
+  const match=useCallback(r=>{const s=q.trim().toLowerCase(),mf=+minFit;
+    return (!status||(r.status||"To review")===status)&&(!loc||region(r)===loc)&&(!etype||(r.employmentType||"Full-time")===etype)&&(+r.fit||0)>=mf&&(!s||[r.company,r.role,r.location,r.level,r.source,r.notes].join(" ").toLowerCase().includes(s))},[q,status,minFit,loc,etype,region]);
+  const sorter=useMemo(()=>({fit:(a,b)=>(b.fit||0)-(a.fit||0)||String(a.company).localeCompare(b.company),
+      found:(a,b)=>String(b.found).localeCompare(String(a.found)),company:(a,b)=>String(a.company).localeCompare(b.company),
+      status:(a,b)=>(ORDER[a.status]??0)-(ORDER[b.status]??0),
+      pay:(a,b)=>{const pa=payTop(a,S,usd,region(a)),pb=payTop(b,S,usd,region(b));return (pb?pb.v:-1)-(pa?pa.v:-1)},
+      follow:(a,b)=>String(a.followUp||"9999").localeCompare(String(b.followUp||"9999")),
+      next:(a,b)=>priority(b,S,usd,region).p-priority(a,S,usd,region).p})[sort],[sort,usd,S,region]);
+  const isDue=r=>FOLLOW.includes(r.status)&&r.followUp&&r.followUp<=today();
+  const list=useMemo(()=>roles.filter(r=>match(r)&&(status?true:!ARCHIVE.includes(r.status))).sort((a,b)=>(newIds.has(b.id)-newIds.has(a.id))*(sort==="fit"?1:0)||(isDue(b)-isDue(a))||sorter(a,b)),[roles,match,sorter,newIds,status,sort]);
+  const arch=useMemo(()=>status?[]:roles.filter(r=>ARCHIVE.includes(r.status)&&match(r)).sort(sorter),[roles,match,sorter,status]);
+  const dueList=roles.filter(isDue);
+  const recDue=recs.filter(it=>it.nextDate&&it.nextDate<=today()&&!["Moved to tracker","Not a fit"].includes(it.state));
+  const regions=useMemo(()=>{const c={};roles.forEach(r=>{const g=region(r);c[g]=(c[g]||0)+1});return [...locsOf(S).map(l=>l.label),OTHER].filter(g=>c[g]).map(g=>[g,c[g]])},[roles,region,S]);
+  const types=useMemo(()=>{const c={};roles.forEach(r=>{const t=r.employmentType||"Full-time";c[t]=(c[t]||0)+1});return TYPES.filter(t=>c[t]).map(t=>[t,c[t]]).concat(Object.keys(c).filter(t=>!TYPES.includes(t)).map(t=>[t,c[t]]))},[roles]);
+  const newCount=roles.filter(r=>newIds.has(r.id)).length;
+  const lastUpd=maxStamp([...all.flatMap(r=>[r.updatedAt,r.found,r.linkChecked,r.applied]),scoutRun]);
+  const jump=id=>{setView("roles");setOpen(id);setTimeout(()=>{const el=document.getElementById("row-"+id);if(el)el.scrollIntoView({behavior:"smooth",block:"center"})},50)};
+  const doExport=async()=>{try{await dl.save({filename:`job-tracker-${today()}.csv`,data:"﻿"+buildCSV(roles,S,usd,region)})}catch(e){setMsg("The CSV wasn't saved.")}};
+  const portal=ReactDOM.createPortal(html`<${Mast} roles=${roles} status=${status} setStatus=${setStatus} state=${state} newCount=${newCount} due=${dueList.length} S=${S}/>`,document.getElementById("mast"));
+  const rowProps=r=>({key:r.id,r,open:open===r.id,toggle:()=>setOpen(open===r.id?null:r.id),canWrite:!!db,onStatus,onHide,save,isNew:newIds.has(r.id),usd,S,region});
+  const home=(S&&S.pay&&S.pay.currency)||"CAD",fxUsd=fxOf(S,usd).fx.USD;
+  const TABS=[["roles","Roles"],["prep",`Interview prep${stories.length?` · ${stories.filter(x=>x.status==="Ready").length}/${stories.length} stories`:""}`],["settings","Settings"]];
+
+  return html`<${React.Fragment}>${portal}
+    <div class="wrap">
+      <div class="tabrow"><nav class="tabs" aria-label="Sections">${TABS.map(([id,l])=>html`<button key=${id} class=${view===id?"on":""} aria-pressed=${view===id} onClick=${()=>setView(id)}>${l}</button>`)}</nav>
+        <div class="lastupd"><span><b>Last update:</b> ${fmtStamp(lastUpd)}</span>${scoutRun?html`<span class="small">Job scout last ran ${fmtStamp(scoutRun)}</span>`:null}</div></div>
+      ${msg?html`<p class="err">${msg}</p>`:null}
+      ${view==="settings"?html`<${Settings} S=${S} sched=${sched}/>`:view==="prep"?(state==="ready"?html`<${Prep} db=${db} roles=${roles} stories=${stories} general=${general} setMsg=${setMsg} sched=${sched}/>`:html`<div class="empty">Connecting to your tracker…</div>`):html`<${React.Fragment}>
+      ${dueList.length||recDue.length?html`<div class="attn"><b>Follow-ups due</b>${dueList.map(r=>html`<button class="chip" key=${r.id} onClick=${()=>jump(r.id)}>${r.company} · ${fmtDate(r.followUp)}</button>`)}${recDue.map(it=>html`<button class="chip" key=${it.id} onClick=${()=>{const el=document.getElementById("recruiters");if(el)el.scrollIntoView({behavior:"smooth"})}}>Recruiter: ${it.recruiter||it.company||"note"} · ${fmtDate(it.nextDate)}</button>`)}</div>`:null}
+      <${Highlights} items=${updates} roles=${roles} jump=${jump}/>
+      ${roles.length?html`<${ApplyNext} roles=${roles} S=${S} usd=${usd} region=${region} jump=${jump}/>`:null}
+      ${roles.length?html`<${Insights} roles=${roles} goal=${goal} setGoal=${setGoal}/>`:null}
+      <div class="bar">
+        <input type="search" placeholder="Search company, role, location, notes" value=${q} onInput=${e=>setQ(e.target.value)} aria-label="Search"/>
+        <select value=${status} onChange=${e=>setStatus(e.target.value)} aria-label="Status"><option value="">Open roles</option>${STATUSES.map(([s])=>html`<option key=${s} value=${s}>${s}</option>`)}</select>
+        <select value=${loc} onChange=${e=>setLoc(e.target.value)} aria-label="Location"><option value="">All locations</option>${regions.map(([g,n])=>html`<option key=${g} value=${g}>${g} (${n})</option>`)}</select>
+        ${types.length>1?html`<select value=${etype} onChange=${e=>setEtype(e.target.value)} aria-label="Employment type"><option value="">All types</option>${types.map(([t,n])=>html`<option key=${t} value=${t}>${t} (${n})</option>`)}</select>`:null}
+        <select value=${minFit} onChange=${e=>setMinFit(e.target.value)} aria-label="Minimum fit"><option value="0">Any fit</option><option value="5">Fit 5 only</option><option value="4">Fit 4 and up</option><option value="3">Fit 3 and up</option></select>
+        <select value=${sort} onChange=${e=>setSort(e.target.value)} aria-label="Sort"><option value="next">Apply next</option><option value="fit">Best fit</option><option value="pay">Highest pay</option><option value="found">Newest found</option><option value="follow">Follow-up date</option><option value="company">Company A–Z</option><option value="status">Status</option></select>
+        ${newCount?html`<button class="btn2" onClick=${markSeen}>Mark ${newCount} as seen</button>`:null}
+        ${dl?html`<button class="btn2" onClick=${doExport} disabled=${!roles.length}>Export CSV</button>`:null}
+        <span class="count">${roles.length?`${list.length} shown${arch.length?` · ${arch.length} passed`:""}${hiddenRoles.length?` · ${hiddenRoles.length} hidden`:""}${deadN?` · ${deadN} closed postings hidden`:""}`:""}</span>
+      </div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Fit</th><th>Company and role</th><th>Status</th><th>Pay · top in ${home}</th><th>Location · level</th><th>Source · age</th><th></th></tr></thead>
+        <tbody>${list.map(r=>html`<${Row} ...${rowProps(r)}/>`)}
+          ${arch.length?html`<tr class="arch" onClick=${()=>setShowArch(!showArch)}><td colSpan="7">${showArch?"▾":"▸"} Passed and rejected (${arch.length})</td></tr>`:null}
+          ${showArch?arch.map(r=>html`<${Row} ...${rowProps(r)}/>`):null}
+          ${hiddenRoles.length?html`<tr class="arch" onClick=${()=>setShowHid(!showHid)}><td colSpan="7">${showHid?"▾":"▸"} Hidden · not interested (${hiddenRoles.length})</td></tr>`:null}
+          ${showHid?hiddenRoles.map(r=>html`<${Row} ...${rowProps(r)}/>`):null}
+        </tbody></table>
+        ${state==="loading"?html`<div class="empty">Connecting to your tracker…</div>`:null}
+        ${state==="signedout"?html`<div class="empty">Sign in to claude.ai to see your roles.</div>`:null}
+        ${state==="error"?html`<div class="empty err">Couldn't load the tracker right now. Try reloading in a minute.</div>`:null}
+        ${state==="ready"&&!roles.length?html`<div class="empty">No roles yet. The job scout adds new ones on its next run${S?` (${sched})`:""}.</div>`:null}
+        ${state==="ready"&&roles.length&&!list.length&&!arch.length?html`<div class="empty">No roles match these filters.</div>`:null}
+      </div>
+      ${state==="ready"?html`<${RecruiterLog} db=${db} items=${recs} roles=${roles} S=${S} setMsg=${setMsg}/>`:null}
+      <p class="foot">Click a row for why it fits, its gaps and next step, and to track your application, contacts and interview stages. Changes save for you and Claude. "Skip" moves a role to Passed; "Hide" takes it out of your list without changing its status. The job scout adds roles ${sched}.
+        Pay converts with 1 USD = <input type="number" step="0.01" value=${usdOverride||fxUsd||""} onInput=${e=>setUsd(e.target.value)} aria-label="USD exchange rate"/> ${home} (other rates in Settings).</p>
+      </${React.Fragment}>`}
+    </div></${React.Fragment}>`;
+}
+
+if(window.React&&window.ReactDOM&&window.htm){
+  document.getElementById("mast").innerHTML="";
+  ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+}else{
+  document.getElementById("root").innerHTML='<p class="empty err" style="padding:40px">The page could not load its interface. Check your connection and reload.</p>';
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+{
+ "pack": "manager",
+ "stories": [
+  {
+   "id": "team-delivery",
+   "order": 1,
+   "title": "Delivering a hard project with your team",
+   "theme": "Delivery",
+   "questions": [
+    "A project you're proud of",
+    "Delivering under a deadline"
+   ],
+   "prompts": [
+    {
+     "q": "What was the goal and deadline?",
+     "a": ""
+    },
+    {
+     "q": "How did you plan and split the work?",
+     "a": ""
+    },
+    {
+     "q": "What got in the way?",
+     "a": ""
+    },
+    {
+     "q": "What was the result?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "coaching",
+   "order": 2,
+   "title": "Coaching someone to grow",
+   "theme": "Coaching",
+   "questions": [
+    "How do you develop people?",
+    "Someone you helped grow"
+   ],
+   "prompts": [
+    {
+     "q": "Who (role only) and where were they starting?",
+     "a": ""
+    },
+    {
+     "q": "What did you do?",
+     "a": ""
+    },
+    {
+     "q": "How did they grow?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "underperformer",
+   "order": 3,
+   "title": "Handling an under-performer",
+   "theme": "Performance",
+   "questions": [
+    "Managing low performance",
+    "A difficult conversation"
+   ],
+   "prompts": [
+    {
+     "q": "What were the signals?",
+     "a": ""
+    },
+    {
+     "q": "How did the first conversation go?",
+     "a": ""
+    },
+    {
+     "q": "What plan did you set?",
+     "a": ""
+    },
+    {
+     "q": "What was the outcome?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "conflict",
+   "order": 4,
+   "title": "Resolving conflict in the team",
+   "theme": "Conflict",
+   "questions": [
+    "Conflict between team members",
+    "A disagreement you resolved"
+   ],
+   "prompts": [
+    {
+     "q": "What was the conflict?",
+     "a": ""
+    },
+    {
+     "q": "How did you approach each person?",
+     "a": ""
+    },
+    {
+     "q": "What changed?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "hiring",
+   "order": 5,
+   "title": "Hiring someone great",
+   "theme": "Hiring",
+   "questions": [
+    "How do you hire?",
+    "Your best hire"
+   ],
+   "prompts": [
+    {
+     "q": "What did you need?",
+     "a": ""
+    },
+    {
+     "q": "How did you assess candidates?",
+     "a": ""
+    },
+    {
+     "q": "Why did you choose them, and how did it work out?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "process",
+   "order": 6,
+   "title": "Improving how the team works",
+   "theme": "Process",
+   "questions": [
+    "A process you improved",
+    "Making the team more effective"
+   ],
+   "prompts": [
+    {
+     "q": "What wasn't working?",
+     "a": ""
+    },
+    {
+     "q": "What did you change?",
+     "a": ""
+    },
+    {
+     "q": "How did the team react?",
+     "a": ""
+    },
+    {
+     "q": "What improved, measurably?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "pushback",
+   "order": 7,
+   "title": "Pushing back on a stakeholder",
+   "theme": "Stakeholders",
+   "questions": [
+    "Pushing back on a request",
+    "Managing up"
+   ],
+   "prompts": [
+    {
+     "q": "What was asked?",
+     "a": ""
+    },
+    {
+     "q": "Why did you push back?",
+     "a": ""
+    },
+    {
+     "q": "How did you handle it?",
+     "a": ""
+    },
+    {
+     "q": "What happened?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "motivation",
+   "order": 8,
+   "title": "Keeping the team motivated through a hard stretch",
+   "theme": "Engagement",
+   "questions": [
+    "Keeping morale up",
+    "Leading through change"
+   ],
+   "prompts": [
+    {
+     "q": "What made it hard?",
+     "a": ""
+    },
+    {
+     "q": "What did you do?",
+     "a": ""
+    },
+    {
+     "q": "How did the team come through?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  },
+  {
+   "id": "failure",
+   "order": 9,
+   "title": "A mistake you owned",
+   "theme": "Failure \u00b7 Learning",
+   "questions": [
+    "Tell me about a failure",
+    "A time you were wrong"
+   ],
+   "prompts": [
+    {
+     "q": "What happened?",
+     "a": ""
+    },
+    {
+     "q": "What did it cost?",
+     "a": ""
+    },
+    {
+     "q": "What did you change?",
+     "a": ""
+    }
+   ],
+   "situation": "",
+   "task": "",
+   "action": "",
+   "result": "",
+   "lesson": "",
+   "gaps": "",
+   "answersDone": false,
+   "status": "Needs your input"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Tell me about yourself.",
+   "storyId": null,
+   "tip": "Your team today, one result, why this role."
+  },
+  {
+   "q": "What's your management style?",
+   "storyId": null,
+   "tip": "Give a real example, not adjectives."
+  },
+  {
+   "q": "Tell me about a project you led.",
+   "storyId": "team-delivery",
+   "tip": "Goal, obstacles, result."
+  },
+  {
+   "q": "How do you develop people?",
+   "storyId": "coaching",
+   "tip": "One person, specific actions."
+  },
+  {
+   "q": "How do you handle an under-performer?",
+   "storyId": "underperformer",
+   "tip": "Clear, fair, documented."
+  },
+  {
+   "q": "Tell me about conflict on your team.",
+   "storyId": "conflict",
+   "tip": "Show how you listened to both sides."
+  },
+  {
+   "q": "How do you hire?",
+   "storyId": "hiring",
+   "tip": "Process plus a great hire."
+  },
+  {
+   "q": "Tell me about a process you improved.",
+   "storyId": "process",
+   "tip": "Before and after."
+  },
+  {
+   "q": "When did you push back on a stakeholder?",
+   "storyId": "pushback",
+   "tip": "Respectful, data-backed."
+  },
+  {
+   "q": "Tell me about a mistake.",
+   "storyId": "failure",
+   "tip": "Own it."
+  },
+  {
+   "q": "Why this company?",
+   "storyId": null,
+   "tip": "Specific to their product and team."
+  }
+ ]
+}
